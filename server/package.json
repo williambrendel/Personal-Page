@@ -34,7 +34,7 @@
   "license": "MIT",
   "dependencies": {
     "@williambrendel/llms": "~2.8.0",
-    "@williambrendel/pwa": "^0.4.0",
+    "@williambrendel/pwa": "^0.9.0",
     "@williambrendel/utils": "^1.18.3",
     "cors": "^2.8.5",
     "dotenv": "^18.0.10",
