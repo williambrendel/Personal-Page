@@ -129,7 +129,7 @@ What carries over is the *practice*, not the architecture:
 | Identities created **once, by an admin**, separately from deploys | same |
 | Secrets out of the repo, read at boot | same, but SSM Parameter Store (free) not Secrets Manager ($0.40/secret/mo) |
 | Models committed so nothing downloads at boot | models come from S3 once at provision, then remote fetch is off |
-| `/ready` + `/healthcheck` for the load balancer | `/health`, polled by CloudWatch |
+| `/ready` + `/healthcheck` for the load balancer | `/health` for liveness, `/health/model` for the Claude dependency |
 | Rolling deploy, auto rollback | restart one systemd unit, roll back by re-running the previous artifact |
 
 ---
@@ -394,6 +394,30 @@ Pairing `recover` with the instance check — which this doc did until
 Layer 5 matters more than it looks: a hung event loop keeps the instance
 healthy as far as EC2 is concerned, so nothing in layers 1–4 notices. That is
 the failure mode most likely to actually take this API down.
+
+| 6. `/health/model` — one real Claude call every 5 min | the answer path is dead while the process is perfectly healthy | **alarm a human. Never restart.** |
+
+Layer 6 is the one that was missing, and it cost eleven days. From 2026-11-19
+to 2026-12-02 the key in SSM was rejected with HTTP 401, every answer returned
+`CONFIG.FALLBACK`, and layers 1-5 all stayed green throughout — because the
+process was up, the corpus was loaded and the event loop was fine. Nothing was
+wedged. The dependency was simply gone, and nothing in the stack was looking at
+it. It was found because William opened his own page.
+
+**The separation between layers 5 and 6 is load-bearing, not tidiness.**
+`/usr/local/bin/personal-page-healthcheck` greps `/health` for `"ok":true` and
+restarts the unit when two checks in a row miss it. A restart fixes a wedged
+event loop and cannot fix a rejected API key — so if `/health` reported the
+model, a bad key would restart this service every two minutes, forever. That is
+why `/health` returns 200 with `"ok":true` whenever the process is alive, full
+stop, and why `/health/model` is a different endpoint that nothing automated
+restarts anything over. Do not merge them.
+
+`/health` carries the probe's verdict as a `model` field for anyone reading it
+by hand; `/health/model` is the one that returns 503. `?now=1` forces a fresh
+check instead of reporting the last scheduled one. Transient failures (429,
+5xx, timeout) need two in a row; **401 and 403 alarm on the first**, because
+they do not clear by waiting.
 
 A recovery preserves the instance id, the private **and Elastic IP**,
 metadata, attached EBS volumes and the AZ. It loses RAM and resets OS uptime

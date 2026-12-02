@@ -226,6 +226,27 @@ export default Object.freeze({
   SONNET55,
 
   /**
+   * The liveness probe for the answer path — one real Claude call on a
+   * timer, reported at GET /health/model. See server/model-probe.js for why
+   * it is a separate endpoint from /health and must stay one.
+   *
+   * Five minutes: the failure this was written for ran for eleven days, and
+   * one interval is the bound on how long the next one can. 288 calls a day
+   * of ~20 tokens costs less than a single visitor's question, so there is
+   * nothing to trade off against detection speed here.
+   *
+   * Two consecutive failures before alarming, which at this interval is ten
+   * minutes of transient trouble. Auth failures bypass the threshold — a 401
+   * does not clear by waiting, and that is the case this exists for.
+   */
+  MODEL_PROBE: Object.freeze({
+    intervalMs: 300_000,
+    timeoutMs: 20_000,
+    failureThreshold: 2,
+    graceMs: 60_000,
+  }),
+
+  /**
    * Only the feature-extraction model is ever loaded. A bare prewarm()
    * would pull all five defaults — including t5-base and
    * LaMini-Flan-T5-783M — roughly 1.2GB, which OOMs a 1GB box.

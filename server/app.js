@@ -1,8 +1,15 @@
 /**
  * HTTP entry point.
  *
- *   POST /query   { q | question | query | message } → answer JSON
- *   GET  /health  → { ok, documents, uptime }
+ *   POST /query         { q | question | query | message } → answer JSON
+ *   GET  /health        → { ok, documents, uptime, model }   always 200 while alive
+ *   GET  /health/model  → the Claude probe; 503 when the answer path is down
+ *
+ * The two health endpoints answer different questions on purpose. /health is
+ * liveness, and the systemd timer that restarts this service reads it; it
+ * must stay 200 with "ok":true whenever the process is up, or a rejected API
+ * key becomes a restart loop. /health/model is dependency health, for
+ * something that pages a human. server/model-probe.js has the full argument.
  *
  * No database, no auth, no upload endpoints — this serves one public corpus.
  */
@@ -18,6 +25,7 @@ import * as history from "./server/history.js";
 import { actionsFor, warm as warmActions } from "./server/actions.js";
 import { build as buildStarters } from "./server/starters.js";
 import { logQuery } from "./server/log.js";
+import { createModelProbe } from "./server/model-probe.js";
 
 /**
  * "Write me a X" — a request to do work, not a question about William.
@@ -65,13 +73,44 @@ const main = async () => {
   // and mint unlimited identities.
   app.set("trust proxy", 1);
 
+  // One real Claude call every five minutes, so that "can this thing answer
+  // anything?" is a question something other than a visitor is asking.
+  const probe = createModelProbe({ config: CONFIG.HAIKU55, ...CONFIG.MODEL_PROBE });
+
+  // `ok: true` is load-bearing and must not become conditional.
+  //
+  // /usr/local/bin/personal-page-healthcheck greps this body for "ok":true
+  // every two minutes and restarts the service when two checks in a row miss
+  // it. That is the right response to a wedged event loop and the wrong
+  // response to a rejected API key, which no restart can fix — so tying this
+  // field to Claude would turn an outage into an endless restart loop.
+  //
+  // The probe's verdict rides along as a field for anyone reading, and
+  // /health/model below is the one that actually fails.
   app.get("/health", (_req, res) => res.json({
     ok: true,
     documents: engine.store.length,
     uptime: Math.round(process.uptime()),
     rss: Math.round(process.memoryUsage().rss / 1048576),
     ...guard.stats(),
+    model: probe.snapshot(),
   }));
+
+  // Dependency health: 503 when this process cannot reach Claude.
+  //
+  // Nothing that restarts anything reads this. It is for an uptime monitor
+  // or a CloudWatch alarm — the layer that was missing on 2026-11-19, when
+  // every answer failed for eleven days behind a green /health.
+  //
+  // It reports the last scheduled probe rather than calling Claude per
+  // request: a public endpoint that spends money on each hit is a bill
+  // waiting for a crawler. ?now=1 forces a fresh check for a human
+  // debugging, and coalesces onto an in-flight one.
+  app.get("/health/model", async (req, res) => {
+    if (req.query.now !== undefined) await probe.check();
+    const snapshot = probe.snapshot();
+    res.status(snapshot.ok ? 200 : 503).json(snapshot);
+  });
 
   // Opening suggestions for a visitor who has not asked anything yet —
   // and the answer to each one, already written.
@@ -293,7 +332,11 @@ const main = async () => {
 
   const server = app.listen(CONFIG.PORT, () => {
     console.log(`Listening on http://localhost:${CONFIG.PORT}`);
-    console.log(`  POST /query   GET /health`);
+    console.log(`  POST /query   GET /health   GET /health/model`);
+    // After listen, not before: the first probe is a network call and the
+    // port should already be open. Its timer is unref'd, so it never holds
+    // the process up during a drain.
+    probe.start();
   });
 
   // ── Graceful shutdown ────────────────────────────────────────────────────
@@ -315,6 +358,11 @@ const main = async () => {
     if (shuttingDown) return;          // a second signal must not restart the clock
     shuttingDown = true;
     console.log(`${signal} — draining, then exiting.`);
+
+    // No new probes while draining: a call started now would be billed and
+    // then thrown away, and its result would describe a process that is
+    // already gone.
+    probe.stop();
 
     // Stop accepting new connections; those already in flight run to
     // completion. /health deliberately keeps answering ok — there is no load
