@@ -831,6 +831,73 @@ body[answer-ready] #chat-tools {
   }
 }
 
+/* A BUTTON ON A DESKTOP, not a floating glyph.
+ *
+ * Will, on the live page: "the top icon should look like button on
+ * desktop."
+ *
+ * Discreet was the brief — "the buttons at the top should be discreet,
+ * maybe only icons?" — and discreet is the ink's job, which it is already
+ * doing at 0.72. What the brief never settled is whether the thing is
+ * PRESSABLE. Three marks in the corners of a photograph with no surface
+ * under them read as labels on the picture. The icon row under the
+ * headline has carried a disc from the start and has never once been
+ * mistaken for decoration; this row is the same kind of control and was
+ * the only one without one.
+ *
+ * So: the same material as .quick-link, at the same lighter weight — a
+ * little fill, a soft inner glow, barely a rim. The disc is 32px inside
+ * the 44px hit box, which is exactly the geometry the pressed square
+ * already uses. The ink does not move; a surface appears under it.
+ *
+ * No backdrop-filter, unlike .quick-link's glass. `.chat-tool` sets
+ * `isolation: isolate` (for the pressed square's z-index: -1), and an
+ * isolated element is a backdrop root — so a blur on a pseudo-element
+ * inside it has nothing to sample and is a no-op. The fill carries the
+ * whole surface here, which is why it is heavier than .quick-link's 0.03.
+ *
+ * Desktop only, as asked, via the hover/fine query this file already uses
+ * for "desktop". A phone shows the discs under the headline on the same
+ * screen, has the least room, and puts this row over the portrait, where
+ * two 44px plates in the corners cost more than they buy.
+ *
+ * :not([aria-pressed="true"]) leaves fast-read's ON state alone: the shape
+ * still changes from circle to filled dark square, which is the whole
+ * reason that state is drawn as a shape rather than a shade.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .chat-tool:not([aria-pressed="true"])::before {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgb(from var(--liquid-glass-background) r g b / 0.3);
+    box-shadow:
+      inset -6px -6px 16px rgb(from var(--liquid-glass-border-color) r g b / 0.16),
+      inset 0 0 0 1px rgb(from var(--liquid-glass-border-color) r g b / 0.18),
+      0 1px 4px rgb(0 0 0 / 0.04);
+    z-index: -1;
+    transition: background-color 120ms ease;
+  }
+
+  /* The one being pointed at is the one with body — .quick-link's rule,
+     applied to the surface instead of the glyph.
+     
+     `opacity: 1` is not decoration: common.css carries a blanket
+     `button:hover { opacity: 0.7 }`, so until now hovering one of these
+     FADED it while the rule above was taking its ink up to 0.95. Two
+     halves of the same hover pulling opposite ways. A button that dims
+     under the pointer is the one thing a button must not do. */
+  .chat-tool:not([aria-pressed="true"]):hover {
+    opacity: 1;
+  }
+
+  .chat-tool:not([aria-pressed="true"]):hover::before {
+    background: rgb(from var(--liquid-glass-background) r g b / 0.62);
+  }
+}
+
 /* The fast-read icon is the thing it does: a bold B and a plain R, which
    is a word with its head emboldened. An SVG of a lightning bolt said
    "fast" and nothing about reading. */

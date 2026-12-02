@@ -867,19 +867,25 @@ body:not([chat-started]) .quick-link[href$="#more"] {
   color: var(--bg-more);
   opacity: 0.55;
   z-index: 2;
-  /* After three seconds, not on load: an animation that starts with the
-     page is part of the page arriving, and gets read as decoration. One
-     that starts once the visitor has stopped reading is a suggestion. */
-  animation: chevron-nudge 2.4s ease-in-out 3s infinite;
+  /* NO ANIMATION.
+   *
+   * It used to nudge three seconds after load, and the argument for that
+   * was that motion starting once the visitor has stopped reading reads as
+   * a suggestion rather than as part of the page arriving. On the live page
+   * it did not. Will: "we still have a pulsing arrow under the input bar."
+   *
+   * A 2.4s loop that never ends is decoration whenever it starts, and this
+   * one sits directly under the one control the page actually wants used,
+   * so the only thing moving on the first screen was a hint to leave it.
+   * Same conclusion the thinking indicator reached when it lost its pulsing
+   * dot, for the same reason (scripts/createThinkingNode.js).
+   *
+   * The cue itself stays. A chevron pointing down at a second screen says
+   * where it goes while holding still; the motion added nothing to that. */
 }
 
 @media (hover: hover) and (pointer: fine) {
   .more-chevron:hover { opacity: 0.9; }
-}
-
-@keyframes chevron-nudge {
-  0%, 100% { translate: -50% 0; }
-  50%      { translate: -50% 3px; }
 }
 
 /* Both cues go while the chat is working or showing an answer, and once
@@ -966,7 +972,7 @@ body:not([chat-started]) .quick-link[href$="#more"] {
  * =====================================================
  */
 @media (prefers-reduced-motion: reduce) {
-  .more-chevron { animation: none; }
-  /* Nothing to disable: the cut has no transition of its own. It is
-     tied to the scroll, which is the visitor's own movement. */
+  /* Nothing to disable. The chevron's nudge is gone (see .more-chevron),
+     and the cut has no transition of its own — it is tied to the scroll,
+     which is the visitor's own movement. */
 }
