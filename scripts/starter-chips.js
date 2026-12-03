@@ -21,7 +21,7 @@
 // --------------------------------------------------------------------------
 
 import { API_BASE } from "./api.js?v=59a261c4";
-import { showPreloaded, registerAnswers, askAsChip } from "./chat-input-form.js?v=a0917957";
+import { showPreloaded, registerAnswers, askAsChip } from "./chat-input-form.js?v=6d47e958";
 
 const container = document.getElementById("starter-chips");
 const chatContainer = document.getElementById("chat-input-container");

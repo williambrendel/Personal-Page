@@ -1,4 +1,4 @@
-import { askAsChip } from "./chat-input-form.js?v=a0917957";
+import { askAsChip } from "./chat-input-form.js?v=6d47e958";
 
 // --------------------------------------------------------------------------
 // The second screen

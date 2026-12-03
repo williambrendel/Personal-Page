@@ -464,17 +464,22 @@ export const showPreloaded = (question, text, followUps = [], actions = [], cove
  * The four places an answer can send someone, keyed exactly as the backend
  * whitelists them (server/app.js ACTIONS).
  *
- * The destination is read off #destinations rather than written here, so
- * there is one list on the page and not four: change the Calendly link in
+ * Nothing but the id is written here. The href, the icon AND the words all
+ * come off the matching #destinations entry, so there is one list on the
+ * page and not four: change the Calendly link or rename the book in
  * index.html and this follows. A key whose element is missing renders
  * nothing, which is the same outcome as the model inventing one.
+ *
+ * The label used to be duplicated here, which quietly made that promise
+ * false — renaming a destination changed the icon's tooltip and left the
+ * button under the answer saying the old thing.
  */
 const ACTION_TARGETS = {
-  resume:   { id: "dest-resume",        label: "Download my resume" },
-  linkedin: { id: "dest-linkedin",      label: "View my LinkedIn" },
-  book:     { id: "dest-book-call",     label: "Book 30min with me" },
-  share:    { id: "dest-share-profile", label: "Share my profile" },
-  thebook:  { id: "dest-the-book",      label: "Get the book" },
+  resume:   "dest-resume",
+  linkedin: "dest-linkedin",
+  book:     "dest-book-call",
+  share:    "dest-share-profile",
+  thebook:  "dest-the-book",
 };
 
 /**
@@ -487,20 +492,20 @@ const ACTION_TARGETS = {
  * the same destinations, put under the answer that called for them.
  *
  * Each is a clone of the #destinations entry, so it carries that entry's
- * href, target and icon. Share has no href — it calls navigator.share — so
- * that one forwards the click rather than duplicating the logic.
+ * href, target, icon and words. Share has no href — it calls
+ * navigator.share — so that one forwards the click rather than duplicating
+ * the logic.
  */
 const renderActions = (actions) => {
   const wanted = (actions || [])
-    .map(key => [key, ACTION_TARGETS[key]])
-    .filter(([, target]) => target && document.getElementById(target.id));
+    .map(key => ACTION_TARGETS[key] && document.getElementById(ACTION_TARGETS[key]))
+    .filter(Boolean);
   if (!wanted.length) return;
 
   const list = document.createElement("div");
   list.className = "answer-actions";
 
-  for (const [, target] of wanted) {
-    const source = document.getElementById(target.id);
+  for (const source of wanted) {
     const isLink = source.tagName === "A";
     const node = document.createElement(isLink ? "a" : "button");
     node.className = "answer-action liquid-glass";
@@ -515,7 +520,8 @@ const renderActions = (actions) => {
       node.onclick = (event) => { event.stopPropagation(); source.click(); };
     }
 
-    node.textContent = target.label;
+    // The entry's own words, exactly as quick-links.js reads them.
+    node.textContent = (source.textContent || "").trim();
     const icon = source.querySelector("img");
     if (icon) {
       const copy = document.createElement("img");
