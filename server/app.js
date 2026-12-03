@@ -25,6 +25,7 @@ import * as history from "./server/history.js";
 import { actionsFor, warm as warmActions } from "./server/actions.js";
 import { build as buildStarters } from "./server/starters.js";
 import { logQuery } from "./server/log.js";
+import { detect, HIRING } from "./server/company-context.js";
 import { createModelProbe } from "./server/model-probe.js";
 
 /**
@@ -249,7 +250,23 @@ const main = async () => {
     }
 
     try {
-      const result = await engine.ask(query, { history: past });
+      // A hiring question, rephrased for retrieval and told who is asking.
+      //
+      // Both halves are the engine's job now (llms 2.10.0): `expansions`
+      // appends the canonical recruiter question to what she typed, and the
+      // declared `company` context fires the gated lookup whose summary
+      // reaches the answer call in its own labelled block — never the
+      // embedding. See server/server/engine.js for which is which and why.
+      //
+      // `detect` stays here because it is the free gate: a regex over her
+      // words that decides whether a lookup is worth considering at all.
+      const hiring = HIRING.test(query);
+      const found  = hiring ? detect(query) : null;
+
+      const result = await engine.ask(query, {
+        history: past,
+        context: found ? { company: found.hint } : undefined,
+      });
       const { stats, ...body } = result;
 
       const asked = [...past.map(t => t.q), query];
@@ -270,6 +287,25 @@ const main = async () => {
       // wrote, beside the material just quoted, each of which has an answer
       // because it IS one. See server/starters.js. Costs nothing.
       const cited = (body.answer || []).map(chunk => chunk?.source).filter(Boolean);
+
+      // A hiring question that retrieved nothing deserves a question back,
+      // not "I haven't written that up".
+      //
+      // This is the other half of the Lyra Health case. "What should I know
+      // about you to move forward with your candidacy" cites no document —
+      // measured, not guessed — and the generic fallback spends the one
+      // reply a recruiter will read saying nothing. Asking what the role
+      // owns is both more useful and more like him; the three openers are
+      // there so she can get an answer without typing anything at all.
+      if (!cited.length && hiring) {
+        body.answer = [{ text:
+          "I don't have anything written up that matches that head-on, and I'd " +
+          "rather ask than guess at it. What does the role actually own — how " +
+          "big is the team, what are they building, and is it hands-on or " +
+          "org-level? Tell me that and I can point you at the parts of my " +
+          "background that bear on it." }];
+      }
+
       body.followUpQuestions = starters.followUpsFor(cited, asked);
 
       // Paths that cite nothing — greeting, off-topic decline, fallback —
@@ -290,6 +326,19 @@ const main = async () => {
       // the model: see server/actions.js for why, and for the measured
       // threshold. Costs one embedding and no money.
       body.actions = await actionsFor(query);
+
+      // A recruiter gets somewhere to go.
+      //
+      // The matcher is tuned for an explicit ask — "where's your CV", "can
+      // we talk" — and measured at that threshold, so a hiring question
+      // scores nothing: all three phrasings of the Lyra query return []. Yet
+      // the answer to one of them ended "booking time with me is the
+      // fastest way to get that conversation going", with no button. That
+      // is the exact thing the comment above calls a page telling someone
+      // where a button is instead of giving them one.
+      //
+      // Only when the matcher found nothing, so an explicit ask still wins.
+      if (hiring && !body.actions.length) body.actions = ["book", "resume"];
 
       // An answer built from the book chapter always offers the book.
       //
@@ -321,6 +370,9 @@ const main = async () => {
         followUps: body.followUpQuestions,
         actions:   body.actions,
         turns:     past.length,
+        company:   result.context?.actions?.length
+          ? result.context.actions.map(a => ({ name: a.name, ok: a.ok, cached: a.cached, ms: a.ms }))
+          : null,
       }, CONFIG.QUERY_LOG);
 
       res.json(body);

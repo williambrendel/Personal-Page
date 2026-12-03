@@ -41,6 +41,8 @@ import CONFIG   from "../config.js";
 import manifest from "../scripts/manifest.js";
 import { createEngine } from "@williambrendel/llms/src/pipelines/answer/engine.js";
 
+import { companyLookup, HIRING, RECRUITER_REWRITE } from "./company-context.js";
+
 /**
  * @returns {Promise<{ask: Function, store: object, resolver: object, analyzeQuery: Function}>}
  *   Idempotent — the first call builds, every later call returns the same engine.
@@ -65,6 +67,36 @@ const getEngine = createEngine({
 
   // Only the feature-extraction model. See CONFIG.PREWARM.
   prewarm: CONFIG.PREWARM,
+
+  // ── Request context, llms 2.10.0 ──────────────────────────────────────
+  //
+  // Two different things, and it matters which is which.
+  //
+  // `expansions` is QUESTION TEXT. It is appended after the person's own
+  // words and retrieval runs on the pair. A recruiter writes in process
+  // words — "candidacy", "move forward" — which match nothing in a corpus
+  // about engineering leadership, so the real question scored 1 document.
+  // Appending the question they MEAN to ask scores 12. `out.query` keeps
+  // their words, so the log still records what was actually typed.
+  //
+  // `context` + `gatedActions` is NOT question text. The company summary
+  // reaches the answer call in its own block, labelled with where it came
+  // from, and retrieval never sees it. Appending it to the query instead —
+  // which is what this app did before 2.10.0 — cost recall (12 → 9) to buy
+  // tailoring that belongs in the prompt.
+  expansions: [{ when: HIRING, append: RECRUITER_REWRITE }],
+
+  context: [{
+    name: "company",
+    label: "The company the asker says they are recruiting for",
+    maxChars: 120,
+  }],
+
+  // No gatherBudgetMs: since llms 2.11.0 the round defaults to the longest
+  // action timeout + 500ms (floor 5000), so 8000 here gives 8500 and the
+  // action's own timeout is what applies. Before 2.11.0 the round defaulted
+  // to 5000 and silently cut this lookup at 5003ms with ok: false.
+  gatedActions: CONFIG.COMPANY_CONTEXT.enabled ? [companyLookup] : [],
 });
 
 // Both shapes, as the CommonJS version allowed: the default is the function

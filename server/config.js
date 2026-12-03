@@ -247,6 +247,42 @@ export default Object.freeze({
   }),
 
   /**
+   * Looking up the company behind a recruiter's question.
+   *
+   * See server/server/company-context.js for why this is worth a network
+   * call at all: without it, "what should I know about you to move forward
+   * with your candidacy" retrieves literally nothing, and with one sentence
+   * about the company it retrieves the four documents a human would pick.
+   *
+   * The numbers here are cost control, not tuning. This page is public and
+   * a web search is billed per call, so the gate is a regex that costs
+   * nothing, the cache means a firm is looked up once, and maxPerDay is the
+   * bound that holds even if both are defeated — at roughly a cent a search
+   * it caps this line of the bill near 40 cents a day, well under the
+   * existing globalPerDay answer budget.
+   *
+   * cacheTtlMs is deliberately long. What a company does changes on the
+   * scale of years, and a stale sentence about a company is a far smaller
+   * problem than paying to re-learn it every morning.
+   *
+   * Set enabled: false and the page answers exactly as it did before.
+   */
+  COMPANY_CONTEXT: Object.freeze({
+    enabled:    process.env.COMPANY_CONTEXT !== "off",
+    maxPerDay:  40,         // llms gatedActions enforces, per process per UTC day
+    maxUses:    2,          // web searches inside one lookup
+    maxSteps:   4,          // model calls inside one lookup
+    // The lookup measured 3.3s to 5.4s. llms 2.11.0 derives the round's
+    // budget from this (longest timeout + 500ms), so this one number bounds
+    // it: worst case ~8.5s added to a recruiter question, nothing to any
+    // other question.
+    timeoutMs:  8_000,
+    maxChars:   400,
+    cacheTtlMs: 30 * 24 * 60 * 60 * 1000,
+    missTtlMs:  24 * 60 * 60 * 1000,   // an unknown name costs once a day, not once a question
+  }),
+
+  /**
    * Only the feature-extraction model is ever loaded. A bare prewarm()
    * would pull all five defaults — including t5-base and
    * LaMini-Flan-T5-783M — roughly 1.2GB, which OOMs a 1GB box.
@@ -637,6 +673,21 @@ export default Object.freeze({
    * volunteering it. The bio discrepancy is the same shape — worth having
    * an answer to, not worth raising.
    *
+   * The three protected-characteristic questions are here for a sharper
+   * reason than taste. On 2026-12-03 a recruiter asked this page what she
+   * should know to move his candidacy forward; retrieval landed on
+   * background/demographics_and_eligibility ("The standard screening
+   * questions"), and the page answered by offering her three chips: age,
+   * gender and race, and veteran status. A recruiter who clicks one has
+   * been led by the candidate's own site into asking a question that is
+   * unlawful to screen on in the US. The answers stay — they are factual
+   * and neutral, and someone who types the question deserves a straight
+   * reply — but the page must never be the one to raise them.
+   *
+   * Work authorization and location are deliberately NOT here: both are
+   * lawful to ask, and the dual US/EU answer is a genuine advantage worth
+   * surfacing.
+   *
    * Listed by heading. Everything the section carries is suppressed with
    * it: the heading itself, and the phrasings augmentation generated for
    * it, which would otherwise come back as follow-ups by another route.
@@ -645,6 +696,9 @@ export default Object.freeze({
   NEVER_SUGGEST: Object.freeze([
     "Why did you leave your last role? What happened at iScribeHealth?",
     "Your book says two-time founder and the page says three — which is it?",
+    "How old are you? When were you born?",
+    "Are you a protected veteran?",
+    "What's your gender? What's your race or ethnicity?",
   ]),
 
   /**
