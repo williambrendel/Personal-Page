@@ -11,25 +11,33 @@
  *
  * `measure-gate.js` labels a question HAIKU when the corpus demonstrably
  * answers it (data/follow-ups.questions.json keys the question to its
- * `documentId`) and retrieval as typed does NOT put that document in the
- * four sections the answer receives.
+ * `documentId`) and retrieval as typed does NOT put that document among
+ * the rows the answer receives.
  *
  * That makes the success criterion objective and brutal: after the rewrite,
- * is the right document in the top four? Before the rewrite it is in none
- * of them — that is what the label means — so the baseline is 0% by
+ * is the right document in those rows? Before the rewrite it is in none of
+ * them — that is what the label means — so the baseline is 0% by
  * construction and any hit is a genuine recovery.
  *
  * Three ways of using what the pass returns, because a rewrite that
  * retrieves well in isolation is worthless if the merge throws it away:
  *
  *   first    retrieve on the single best rewritten query
- *   union    retrieve on all of them, merge by score, keep the top four
- *   quota    retrieve on each, take the best (4 / n) from each, round-robin
+ *   union    retrieve on all of them, merge by score, keep the top BUDGET
+ *   quota    retrieve on each, take the best (BUDGET / n) from each,
+ *            round-robin
  *
- * `quota` is the one worth watching. The resolver passes four sections
- * whatever happens, so three queries returning twelve rows each still get
- * squeezed into four — and without a quota the loudest query takes all the
- * slots and the decomposition buys nothing.
+ * `quota` is the one worth watching. The budget is fixed whatever happens,
+ * so three queries returning twelve rows each still get squeezed into it —
+ * and without a quota the loudest query takes all the slots and the
+ * decomposition buys nothing.
+ *
+ * BUDGET is MAX_OUTPUT_ROWS (12), set where `pick` is defined. This header
+ * said "four" everywhere until 2026-12-04, describing a budget the code had
+ * already stopped using: an earlier version really did merge into four
+ * while the baseline got twelve, which handicapped every rewrite variant
+ * and inverted the verdict. The number is deliberately not repeated as a
+ * literal here, so the prose cannot drift from the constant again.
  *
  * The recruiter questions from production have no target document, so they
  * are reported separately: what they retrieved, for reading, not scoring.

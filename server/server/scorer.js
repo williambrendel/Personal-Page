@@ -60,15 +60,50 @@
  *   top1 scaled to match      71% caught / 42% =   1.7 per point
  *
  * The bar takes the failures that announce themselves, and they are nearly
- * free. Everything after that is bought at a much worse rate. So the
- * decision is NOT "bar or model" — it is:
+ * free. Everything after that is bought at a much worse rate.
  *
- *   keep the bar for the cheap 35%; add this model ONLY if 71% coverage is
- *   wanted, where it is 13 points cheaper than scaling the bar to chase
- *   the same failures.
+ * ── Which made the bar look better than it is ─────────────────────────
  *
- * Wiring this while leaving the operating point at the cheap end would be
- * a strict regression, which is why `budget` has no default.
+ * All of the above costs a needless escalation at $0.0012 and a round
+ * trip. That was wrong, and it is the sort of wrong that inverts a
+ * recommendation. measure-retry.js put the actual retry through 103 misses
+ * and 80 working queries and found that replacing the original rows with
+ * the rewrite's BREAKS 36% of the queries that already worked. A false
+ * escalation does not waste a tenth of a cent, it rolls dice on an answer
+ * that was fine.
+ *
+ * At that harm rate the gate's PRECISION is what matters, not its recall,
+ * and the cheap bar wins on precision (83% vs 50%) however much less it
+ * catches. Net over all 346 queries: bar +15, this model at 30% only +8.
+ *
+ * ── And then the harm turned out to be self-inflicted ─────────────────
+ *
+ * There was no reason to throw the original rows away. The answer prompt
+ * takes a fixed number of rows and does not care where they came from, so
+ * the original and the rewrite can compete for the same slots on score.
+ * Same rewrite, merged instead of substituted:
+ *
+ *   strategy   recovers   breaks
+ *   replace      47.6%     36.3%
+ *   merge        45.6%     13.8%     <- harm down 62%, recovery down 2 pts
+ *
+ * which moves every conclusion again. Net queries fixed out of 346:
+ *
+ *   gate                     replace   merge
+ *   no gate at all             -39      +14
+ *   top1 >= 0.70               +15      +15
+ *   this model @ 20%           +12      +22
+ *   this model @ 30%            +8      +23   <- best
+ *
+ * So: WITH MERGING, this model earns its place and the cheap bar does not
+ * — the bar is worth about as much as having no gate at all (+15 vs +14),
+ * while the model adds nine queries on top. Without merging, the reverse.
+ *
+ * The merge is therefore a precondition, not an optimisation. Wiring this
+ * model behind a retry that still substitutes rows would take +23 down to
+ * +8, which is worse than the one-line bar it replaced. That is why
+ * `budget` has no default: the operating point is only safe to choose
+ * once you know how the retry uses what it gets.
  *
  * ── The cost is latency, not money ────────────────────────────────────
  *

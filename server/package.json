@@ -49,7 +49,8 @@
     "test": "npm run check-vendor --silent && node scripts/check-library-imports.js && node scripts/manifest.js --verify && node scripts/golden-retrieval.js && node scripts/check-starters.js && node scripts/check-scorer.js",
     "measure-scorer": "node scripts/measure-scorer.js",
     "train-scorer": "node scripts/train-scorer.js",
-    "check-scorer": "node scripts/check-scorer.js"
+    "check-scorer": "node scripts/check-scorer.js",
+    "measure-retry": "node scripts/measure-retry.js"
   },
   "author": "William Brendel",
   "license": "MIT",
