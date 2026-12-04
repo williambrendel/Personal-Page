@@ -46,7 +46,10 @@
     "query-baseline": "node scripts/query-baseline.js",
     "check-imports": "node scripts/check-library-imports.js",
     "golden": "node scripts/golden-retrieval.js",
-    "test": "npm run check-vendor --silent && node scripts/check-library-imports.js && node scripts/manifest.js --verify && node scripts/golden-retrieval.js && node scripts/check-starters.js"
+    "test": "npm run check-vendor --silent && node scripts/check-library-imports.js && node scripts/manifest.js --verify && node scripts/golden-retrieval.js && node scripts/check-starters.js && node scripts/check-scorer.js",
+    "measure-scorer": "node scripts/measure-scorer.js",
+    "train-scorer": "node scripts/train-scorer.js",
+    "check-scorer": "node scripts/check-scorer.js"
   },
   "author": "William Brendel",
   "license": "MIT",

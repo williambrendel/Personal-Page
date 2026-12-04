@@ -1,0 +1,94 @@
+{
+ "built": "2026-12-04T09:09:30.763Z",
+ "floor": 0.68,
+ "cap": 12,
+ "rows": 346,
+ "positives": 243,
+ "trainedOn": "346 Haiku paraphrases of corpus headings (baselines/paraphrases.json)",
+ "decision": "p <= threshold means ESCALATE (retrieval probably missed)",
+ "warning": "Fit to THIS corpus. Re-run after the corpus or the floor changes.",
+ "budgets": {
+  "0.1": 0.549951,
+  "0.2": 0.649249,
+  "0.3": 0.725459
+ },
+ "heldOut": {
+  "0.1": {
+   "caught": 0.4668,
+   "waste": 0.0988,
+   "top1Caught": 0.4854,
+   "gap": -0.0186,
+   "gapWorst": -0.1165,
+   "gapBest": 0.0388
+  },
+  "0.2": {
+   "caught": 0.6068,
+   "waste": 0.1975,
+   "top1Caught": 0.5437,
+   "gap": 0.0631,
+   "gapWorst": -0.0097,
+   "gapBest": 0.1068
+  },
+  "0.3": {
+   "caught": 0.7071,
+   "waste": 0.2963,
+   "top1Caught": 0.5631,
+   "gap": 0.144,
+   "gapWorst": 0.0971,
+   "gapBest": 0.1845
+  }
+ },
+ "names": [
+  "top1",
+  "margin",
+  "margin3",
+  "lift",
+  "nKept",
+  "concentration",
+  "distinct",
+  "nSeg",
+  "segMax",
+  "segMin",
+  "words"
+ ],
+ "mu": {
+  "top1": 0.7262160049353031,
+  "margin": 0.04562388174568182,
+  "margin3": 0.08531756161505756,
+  "lift": 0.035810740319026195,
+  "nKept": 9.248554913294798,
+  "concentration": 0.2405190426144183,
+  "distinct": 7.089595375722543,
+  "nSeg": 1.6098265895953756,
+  "segMax": 0.7262160049353031,
+  "segMin": 0.6292130165017409,
+  "words": 19.36705202312139
+ },
+ "sd": {
+  "top1": 0.18256843907142156,
+  "margin": 0.13515059956055872,
+  "margin3": 0.19025432002109008,
+  "lift": 0.030903932390653928,
+  "nKept": 4.239446017583184,
+  "concentration": 0.24691860783905256,
+  "distinct": 3.4650286486118906,
+  "nSeg": 0.7098127034472365,
+  "segMax": 0.18256843907142156,
+  "segMin": 0.2746121137020144,
+  "words": 10.913530922913363
+ },
+ "w": [
+  0.2933304601909598,
+  -0.41723607855878286,
+  -0.23110351316203553,
+  0.7448017665816176,
+  1.1763663845593415,
+  0.9855941412873495,
+  -0.43434138193709126,
+  -0.49974642368440675,
+  0.2933304601909598,
+  -0.029797641322931508,
+  0.18116461936934516
+ ],
+ "b": 1.1086905431653837
+}

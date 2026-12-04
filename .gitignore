@@ -86,3 +86,9 @@ server/llms/.model_cache/
 server/baselines/*.json
 !server/baselines/golden-retrieval.json
 !server/baselines/paraphrases.json
+#   scorer-model.json      8 KB of coefficients the SERVER loads at
+#                          boot. A runtime artifact, not a cache:
+#                          without it the scorer cannot start. Its
+#                          1.1 MB training cache (scorer.json) stays
+#                          ignored and is rebuilt with --refeature.
+!server/baselines/scorer-model.json
