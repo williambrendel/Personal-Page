@@ -431,6 +431,136 @@ const main = async () => {
   }
   console.log("\n  A gap whose worst split is still clearly positive is a finding.");
   console.log("  One that straddles zero is a fold artefact and nothing more.");
+
+  // ── The incumbent at its REAL operating point ────────────────────────
+  //
+  // Everything above compares rankers at matched quantiles, which is the
+  // right way to compare rankers and the wrong way to decide whether to
+  // replace what is running. What is running — or what anyone would reach
+  // for first — is a fixed bar: top1 >= 0.70. That bar is not a quantile,
+  // it is a number someone picked, and at floor 0.68 it is only 2
+  // hundredths above the floor, so it can only fire on queries that
+  // retrieved nothing or scraped in just above the cutoff.
+  //
+  // So: what does it actually buy, and what does each alternative buy at
+  // THE SAME COST? Matched both ways, because matching only on cost
+  // flatters whichever side has slack.
+  //
+  // One asymmetry stated up front: the single-feature thresholds below are
+  // chosen to hit a target on this same data, which is mildly optimistic
+  // for them, while the model's numbers are out of fold. That bias runs
+  // IN FAVOUR of the incumbent, so a model win here is a win against a
+  // handicap, not with one.
+  console.log("\n\nTHE SHIPPING BAR — top1 >= 0.70, and everything else at its cost\n");
+
+  const neg = rows.filter(r => r.y === 0), pos = rows.filter(r => r.y === 1);
+  const rateOf = (preds, bar) => ({
+    caught: preds.filter(d => d.y === 0 && d.p <= bar).length / neg.length,
+    waste: preds.filter(d => d.y === 1 && d.p <= bar).length / pos.length,
+  });
+  const oofModel = () => {
+    const out = [];
+    for (let seed = 1; seed <= 12; seed++) {
+      const per = [];
+      for (const { train, test } of groupFolds(rows, 5, seed)) {
+        const { score } = fitLogistic(train, names11);
+        for (const r of test) per.push({ p: score(r), y: r.y });
+      }
+      out.push(per);
+    }
+    return out;
+  };
+  const modelRuns = oofModel();
+
+  // top1 >= 0.70 means escalate when top1 < 0.70, i.e. bar just below it.
+  const BAR = 0.70;
+  const t1preds = rows.map(r => ({ p: r.top1, y: r.y }));
+  const incumbent = {
+    caught: neg.filter(r => r.top1 < BAR).length / neg.length,
+    waste: pos.filter(r => r.top1 < BAR).length / pos.length,
+  };
+  const pc = (x) => `${(x * 100).toFixed(0)}%`;
+  console.log(`  top1 >= ${BAR}        catches ${pc(incumbent.caught).padStart(4)} of the ${neg.length} failures,` +
+    ` wastes ${pc(incumbent.waste)} of the ${pos.length} successes`);
+  console.log(`  (only 2 hundredths above the floor, so it fires almost only on "retrieved nothing")\n`);
+
+  // Direction 1: hold the COST at the incumbent's, compare what is caught.
+  console.log(`  DIRECTION 1 — same cost (${pc(incumbent.waste)} needless). What does each catch?\n`);
+  const atWaste = (preds, target) => {
+    const p = preds.filter(d => d.y === 1).map(d => d.p).sort((a, b) => a - b);
+    const allow = Math.floor(target * p.length);
+    const bar = allow > 0 ? p[allow - 1] : -Infinity;
+    return rateOf(preds, bar);
+  };
+  const line = (name, got, extra = "") =>
+    console.log(`    ${name.padEnd(26)} catches ${pc(got.caught).padStart(4)}   (waste ${pc(got.waste).padStart(4)})${extra}`);
+  line(`top1 >= ${BAR} (shipping)`, incumbent);
+  for (const f of ["lift", "nKept", "concentration"]) {
+    const got = atWaste(rows.map(r => ({ p: r[f], y: r.y })), incumbent.waste);
+    // A coarse feature cannot be thresholded to an arbitrary cost: there
+    // are only a handful of distinct values, so the nearest usable bar can
+    // overshoot the target badly. Say so rather than let the row read as
+    // "catches more for the same price".
+    const overshoot = got.waste > incumbent.waste * 2;
+    line(`${f} at same cost`, got, overshoot
+      ? `   <- OVERSHOT: too few distinct values to hit ${pc(incumbent.waste)}`
+      : "");
+  }
+  const m1 = modelRuns.map(pr => atWaste(pr, incumbent.waste));
+  const mean = (v) => v.reduce((t, x) => t + x, 0) / v.length;
+  line("model at same cost", { caught: mean(m1.map(x => x.caught)), waste: mean(m1.map(x => x.waste)) },
+    `   [worst ${pc(Math.min(...m1.map(x => x.caught)))}]`);
+
+  // Direction 2: hold what is CAUGHT at the model's 30% figure, compare cost.
+  console.log(`\n  DIRECTION 2 — same benefit. To catch what the model catches at its`);
+  console.log(`  30% budget, what does each have to spend?\n`);
+  const target = mean(modelRuns.map(pr => atWaste(pr, 0.30).caught));
+  console.log(`    target: catch ${pc(target)} of failures\n`);
+  const costFor = (preds, want) => {
+    const vals = [...new Set(preds.map(d => d.p))].sort((a, b) => a - b);
+    for (const bar of vals) {
+      const got = rateOf(preds, bar);
+      if (got.caught >= want) return got;
+    }
+    return { caught: 1, waste: 1 };
+  };
+  for (const f of ["top1", "lift", "nKept", "concentration"]) {
+    const got = costFor(rows.map(r => ({ p: r[f], y: r.y })), target);
+    console.log(`    ${f.padEnd(26)} costs ${pc(got.waste).padStart(4)} needless  (catches ${pc(got.caught)})`);
+  }
+  const m2 = modelRuns.map(pr => costFor(pr, target));
+  console.log(`    ${"model (out of fold)".padEnd(26)} costs ${pc(mean(m2.map(x => x.waste))).padStart(4)} needless  ` +
+    `(catches ${pc(mean(m2.map(x => x.caught)))})`);
+
+  console.log("\n  Direction 2 is the one to read. Equal benefit, and the cheaper side wins.");
+
+  // ── Marginal value, which is what actually decides this ──────────────
+  //
+  // The two directions disagree, and that is the finding rather than a
+  // problem with the measurement: the plain bar wins at the cheap end and
+  // the model wins at the expensive end. What settles it is how much each
+  // failure caught costs in needless escalation, because the first
+  // failures are nearly free and the last ones are not.
+  console.log("\n\nMARGINAL VALUE — failures caught per point of needless escalation\n");
+  const ratio = (c, w) => (w <= 0 ? Infinity : c / w);
+  const pts = [
+    [`top1 >= ${BAR} (shipping)`, incumbent.caught, incumbent.waste],
+    ["model @ 30% budget", target, mean(modelRuns.map(pr => atWaste(pr, 0.30).waste))],
+    ["top1 scaled to match it", 0, 0],
+  ];
+  pts[2][1] = costFor(t1preds, target).caught;
+  pts[2][2] = costFor(t1preds, target).waste;
+  console.log("  operating point                caught   needless   caught per point spent");
+  for (const [name, c, w] of pts) {
+    const r = ratio(c, w);
+    console.log(`  ${name.padEnd(28)} ${pc(c).padStart(5)}    ${pc(w).padStart(5)}      ` +
+      `${Number.isFinite(r) ? r.toFixed(1) : "inf"}`);
+  }
+  console.log("\n  The shipping bar is the most efficient point on the curve by a wide");
+  console.log("  margin: it takes the failures that announce themselves by retrieving");
+  console.log("  nothing. Everything after that is bought at a much worse rate, and");
+  console.log("  THAT is where the model earns its keep — not against the bar at its");
+  console.log("  own operating point, but against scaling the bar up to chase the rest.");
 };
 
 main().catch(err => { console.error(err); process.exit(1); });

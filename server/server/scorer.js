@@ -33,6 +33,43 @@
  * single threshold on the top score does the same job for none of the
  * complexity, and the honest thing is to use that instead.
  *
+ * ── Measured against the bar you would actually reach for ─────────────
+ *
+ * The table above compares rankers at matched quantiles, which decides
+ * which ranker is better and does NOT decide whether to replace what is
+ * running. What anyone would reach for first is a fixed bar, top1 >= 0.70,
+ * and at floor 0.68 that sits two hundredths above the cutoff — so it
+ * fires almost only on queries that retrieved nothing at all.
+ *
+ * That bar is extremely good value, and better than this model at its own
+ * operating point:
+ *
+ *   same cost (3% needless)        caught
+ *     top1 >= 0.70                   35%
+ *     this model                      25%   <- WORSE than the plain bar
+ *
+ *   same benefit (71% caught)      needless
+ *     top1 scaled up to reach it      42%
+ *     lift scaled up to reach it      39%
+ *     this model                      29%   <- 13 points cheaper
+ *
+ * Read as value per unit spent:
+ *
+ *   top1 >= 0.70              35% caught /  3% =  10.6 per point
+ *   this model @ 30%          71% caught / 30% =   2.4 per point
+ *   top1 scaled to match      71% caught / 42% =   1.7 per point
+ *
+ * The bar takes the failures that announce themselves, and they are nearly
+ * free. Everything after that is bought at a much worse rate. So the
+ * decision is NOT "bar or model" — it is:
+ *
+ *   keep the bar for the cheap 35%; add this model ONLY if 71% coverage is
+ *   wanted, where it is 13 points cheaper than scaling the bar to chase
+ *   the same failures.
+ *
+ * Wiring this while leaving the operating point at the cheap end would be
+ * a strict regression, which is why `budget` has no default.
+ *
  * ── The cost is latency, not money ────────────────────────────────────
  *
  * A needless escalation costs about $0.0012 of Haiku, which is nothing,
