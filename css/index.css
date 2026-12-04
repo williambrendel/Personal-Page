@@ -1,7 +1,7 @@
 /* Import base styles and variables from common.css and others */
 @import "./common.css?v=5c7a613e";
 @import "./chat-input.css?v=8fd60c41";
-@import "./chat-content.css?v=8ea6259e";
+@import "./chat-content.css?v=533ef54c";
 @import "./more.css?v=7444a766";
 
 /* 

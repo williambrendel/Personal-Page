@@ -1,7 +1,7 @@
 /* Import base styles and variables from common.css */
 @import "./common.css?v=5c7a613e";
 /* The library's mark first, then this page's overrides for it. */
-@import "./vendor/ui/thinking.css?v=283da7db";
+@import "./vendor/ui/thinking.css?v=a8f5a643";
 @import "./thinking-loader.css?v=345387b5";
 
 /* 
