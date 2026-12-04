@@ -301,6 +301,47 @@ export default Object.freeze({
    */
   COMPANY_CONTEXT: Object.freeze({
     enabled:    process.env.COMPANY_CONTEXT !== "off",
+    /**
+     * PROTOTYPE, off unless COMPANY_STEER=on. Let what the company does
+     * steer RETRIEVAL as well as the answer, by appending a question-shaped
+     * line derived from the lookup.
+     *
+     * company-context.js records that appending the company summary cost
+     * recall (12 → 9) and concluded the lookup belongs in the answer block
+     * only. That test used a DECLARATIVE sentence, and this corpus is
+     * answers to questions, so a statement is the wrong shape — which is
+     * why RECRUITER_REWRITE is itself a question. Phrased AS A QUESTION and
+     * ADDED to the generic rewrite rather than replacing it, the measured
+     * result is different; see `npm run measure-expansion`:
+     *
+     *   Lyra Health   base → add   +what_im_looking_for, +iscribehealth
+     *                              -distributed_teams, -how_i_run_teams
+     *   Anthropic     base → add   +heali_ai, +crossroads_venture_studio, +ai_slop
+     *   Stripe        base → add   no change at all
+     *
+     * Stripe is the control: nothing in this corpus is about payments, and
+     * the additive form is inert there rather than harmful. REPLACING the
+     * generic rewrite is what must not ship — on Stripe it collapses
+     * retrieval from 11 rows to 1.
+     *
+     * ── Why this is still off, and what to measure before turning it on ──
+     *
+     * The numbers above are row counts and document sets, and
+     * `measure-gates` has since shown that row count is the wrong unit
+     * here. The generic rewrite this one ADDS to already floods retrieval
+     * to the 12-row cap on every question it touches, and on 20 of 71 real
+     * questions the flood pushes the answering document off the bottom —
+     * recall 78.9% without it, 52.1% with it. Appending a second question
+     * to that competes for the same twelve slots.
+     *
+     * So "+what_im_looking_for, +iscribehealth" is not evidence of a gain;
+     * it is evidence of churn, and the measurement that would settle it is
+     * whether the ANSWERING document survives, which needs a question set
+     * with known targets. Until that exists for recruiter questions, this
+     * stays off. Flipping it on the strength of the table above would
+     * repeat exactly the mistake that table was built from.
+     */
+    steerRetrieval: process.env.COMPANY_STEER === "on",
     maxPerDay:  40,         // llms gatedActions enforces, per process per UTC day
     maxUses:    2,          // web searches inside one lookup
     maxSteps:   4,          // model calls inside one lookup

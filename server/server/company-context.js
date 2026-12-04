@@ -180,15 +180,32 @@ const detect = (query) => {
  * searching at all, which is cheaper still: measured at $0.0015.
  */
 const look = async (hint, signal) => {
+  // With steering on, the same call also returns a question-shaped line for
+  // retrieval. One call, so the steering costs nothing beyond what the
+  // lookup already costs. The question is asked for in the corpus's own
+  // shape — a question about William, not a statement about the company —
+  // because retrieval here matches question-to-answer and a declarative
+  // sentence scores badly. That is the whole finding; see the header.
+  const steer = CONFIG.COMPANY_CONTEXT.steerRetrieval;
+  const ask = steer
+    ? `What does the organisation "${hint}" do? Reply with exactly two lines and nothing else.\n` +
+      `SUMMARY: one sentence of at most 40 words — its sector, and what it sells or provides and to whom.\n` +
+      `QUESTION: one line of at most 20 words, phrased as questions addressed to a job candidate, ` +
+      `naming that sector in the words an outsider would use — for example ` +
+      `"Why are you a fit for a mental health care company? What's your experience in healthcare?". ` +
+      `Name the SECTOR, never the organisation.\n` +
+      `If there is no real organisation by that name, reply with exactly: UNKNOWN`
+    : `What does the organisation "${hint}" do? Answer in ONE sentence of at most 40 words: ` +
+      `its sector, and what it sells or provides and to whom. No preamble, no list, no second sentence. ` +
+      `If there is no real organisation by that name, reply with exactly: UNKNOWN`;
+
   const r = await runTools(
     // max_tokens has to be generous even though we want one sentence: the
     // server-side search emits its query and results into the response, and
     // at 200 the model ran out mid-search and returned empty text with
     // stop_reason "max_tokens". Measured, not guessed.
     { ...CONFIG.HAIKU55, max_tokens: 1500, thinking: undefined, maxRetries: 0 },
-    `What does the organisation "${hint}" do? Answer in ONE sentence of at most 40 words: ` +
-    `its sector, and what it sells or provides and to whom. No preamble, no list, no second sentence. ` +
-    `If there is no real organisation by that name, reply with exactly: UNKNOWN`,
+    ask,
     {
       tools: [{ type: "web_search_20250305", name: "web_search", max_uses: CONFIG.COMPANY_CONTEXT.maxUses }],
       maxSteps: CONFIG.COMPANY_CONTEXT.maxSteps,
@@ -201,13 +218,35 @@ const look = async (hint, signal) => {
 
   // One sentence is the contract and the model does not always keep it, so
   // cut at a sentence boundary rather than mid-word at a character count.
-  const flat = text.replace(/\s+/g, " ").trim();
-  if (flat.length <= 320) return flat;
-  const cut = flat.slice(0, 320);
-  const end = cut.lastIndexOf(". ");
-  if (end > 80) return cut.slice(0, end + 1).trim();
-  const space = cut.lastIndexOf(" ");
-  return `${(space > 80 ? cut.slice(0, space) : cut).trim()}…`;
+  const trim = (value) => {
+    const flat = String(value).replace(/\s+/g, " ").trim();
+    if (flat.length <= 320) return flat;
+    const cut = flat.slice(0, 320);
+    const end = cut.lastIndexOf(". ");
+    if (end > 80) return cut.slice(0, end + 1).trim();
+    const space = cut.lastIndexOf(" ");
+    return `${(space > 80 ? cut.slice(0, space) : cut).trim()}…`;
+  };
+
+  if (!steer) return { summary: trim(text), question: null };
+
+  // Two labelled lines when steering. Fall back to treating the whole reply
+  // as the summary if the model ignored the format: a missing question
+  // costs tailoring of the retrieval, which is exactly what this page did
+  // before, while a mangled one would poison the embedding.
+  const summary  = text.match(/^\s*SUMMARY:\s*(.+)$/im)?.[1];
+  const question = text.match(/^\s*QUESTION:\s*(.+)$/im)?.[1];
+  if (!summary) return { summary: trim(text), question: null };
+
+  // The question joins the retrieval query, so it must look like questions
+  // about William and nothing else. Anything with a URL, a fence, braces or
+  // newlines is not what was asked for and is dropped rather than repaired.
+  const clean = question && /\?/.test(question) && question.length <= 200
+    && !/[<>{}|`]|https?:/i.test(question)
+    ? question.replace(/\s+/g, " ").trim()
+    : null;
+
+  return { summary: trim(summary), question: clean };
 };
 
 /**
@@ -234,8 +273,15 @@ const companyLookup = Object.freeze({
     missTtlMs: CONFIG.COMPANY_CONTEXT.missTtlMs,
   },
   run: async ({ value, signal }) => {
-    const summary = await look(value, signal);
-    return summary ? { text: summary, source: value } : null;
+    const found = await look(value, signal);
+    if (!found?.summary) return null;
+    // `question` now has a consumer: llms' answer engine appends a gated
+    // item's `question` to the retrieval query (its own sentence, after the
+    // person's words, never replacing them) and keeps it out of the answer
+    // prompt, which gets what the visitor actually wrote. So this field is
+    // live as soon as COMPANY_STEER=on — read the warning on
+    // CONFIG.COMPANY_CONTEXT.steerRetrieval before turning it on.
+    return { text: found.summary, source: value, question: found.question };
   },
 });
 
