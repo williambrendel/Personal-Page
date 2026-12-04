@@ -21,9 +21,12 @@ import CONFIG    from "./config.js";
 import getEngine from "./server/engine.js";
 import guard     from "./server/guard.js";
 import { filterAsked } from "@williambrendel/llms/src/pipelines/rag/asked.js";
+// AFTER ./config.js above, which sets XENOVA_CACHE_DIR.
+import vectorize from "@williambrendel/llms/src/xenova/vectorize.js";
 import * as history from "./server/history.js";
 import { actionsFor, warm as warmActions } from "./server/actions.js";
 import { build as buildStarters } from "./server/starters.js";
+import createFollowUpRanker from "./server/follow-up-ranking.js";
 import { logQuery } from "./server/log.js";
 import { detect, HIRING } from "./server/company-context.js";
 import { TASK_REQUEST, TASK_REQUEST_DECLINE } from "./server/task-request.js";
@@ -55,6 +58,16 @@ const main = async () => {
   // a question we wrote the corpus to answer, so answering it costs
   // nothing and should not make anyone wait.
   const starters = await buildStarters();
+
+  // Off unless FOLLOW_UP_RANKING=on; see config.js for the measured table
+  // and why one metric against two is not enough to flip it. Built either
+  // way so the flag costs a boolean at request time and not a branch in
+  // boot order; it holds a lazily-filled vector cache and nothing else.
+  const followUpRanker = createFollowUpRanker({
+    documents: starters.documents,
+    vectorize,
+    neverSuggest: CONFIG.NEVER_SUGGEST,
+  });
 
   const app = express();
   app.use(express.json({ limit: "16kb" }));
@@ -283,7 +296,22 @@ const main = async () => {
           "background that bear on it." }];
       }
 
-      body.followUpQuestions = starters.followUpsFor(cited, asked);
+      // The ranker takes the same pool and scores it; see
+      // server/follow-up-ranking.js. A throw here must not cost the
+      // visitor their answer, which is already written by this point —
+      // follow-ups are an offer, not part of the reply.
+      body.followUpQuestions = [];
+      if (CONFIG.FOLLOW_UP_RANKING) {
+        try {
+          body.followUpQuestions =
+            (await followUpRanker.rank({ sources: cited, alreadyAsked: asked, asked: query })).questions;
+        } catch (err) {
+          console.error("follow-up ranking failed, falling back to the library's order:", err);
+        }
+      }
+      if (!body.followUpQuestions.length) {
+        body.followUpQuestions = starters.followUpsFor(cited, asked);
+      }
 
       // Paths that cite nothing — greeting, off-topic decline, fallback —
       // leave the visitor facing an empty input box at the one moment they

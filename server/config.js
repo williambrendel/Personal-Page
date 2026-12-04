@@ -809,6 +809,38 @@ export default Object.freeze({
    * it, which would otherwise come back as follow-ups by another route.
    * Retrieval is untouched — ask directly and you get the answer.
    */
+  /**
+   * Rank the follow-up pool instead of taking the first of each.
+   *
+   * PROTOTYPE, off unless FOLLOW_UP_RANKING=on. The pool is unchanged —
+   * persisted questions of uncited sections of cited documents, which is
+   * why nothing here can offer a question the corpus cannot answer. What
+   * changes is which of them is picked: see server/follow-up-ranking.js.
+   *
+   * `npm run measure-followups`, 46 questions, 126 chips per arm:
+   *
+   *                  ANSWERABLE   LANDS     REDUNDANCY   SPREAD
+   *   library           100.0%    98.4%        0.498      0.506
+   *   ranked            100.0%   100.0%        0.473      0.523
+   *
+   * LANDS — click the chip, does retrieval find the section the question
+   * was written for — is the only visitor-facing number that can fail, and
+   * it goes to 100%. REDUNDANCY, distance from the question just answered,
+   * improves. SPREAD gets WORSE: the library's one-question-per-document
+   * rule is a blunt but effective diversity constraint, and scoring plus a
+   * capped-and-benched version of the same rule does not fully replace it.
+   *
+   * That is one metric against two, on a small set, with the two that
+   * improved being the ones the ranker optimises directly. It is not
+   * enough to flip, and the reason this is a flag and not a replacement.
+   * What would settle it is the thing the measurement cannot see: whether
+   * a visitor clicks. The qualitative difference is large on recruiter
+   * questions — the Lyra query goes from "Can you give me the one-minute
+   * version of who you are?" to "Which big companies have you shipped AI
+   * at?" — and small to negative elsewhere.
+   */
+  FOLLOW_UP_RANKING: process.env.FOLLOW_UP_RANKING === "on",
+
   NEVER_SUGGEST: Object.freeze([
     "Why did you leave your last role? What happened at iScribeHealth?",
     "Your book says two-time founder and the page says three — which is it?",
