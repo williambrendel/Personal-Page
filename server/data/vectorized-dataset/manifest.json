@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21T00:44:45.537Z",
+  "generatedAt": "2026-12-04T19:37:56.235Z",
   "documents": {
     "background|book": "f453fd56852a020e3e6972c6f894fc7505caa85846ebf41acc2b8ff0658bb363",
     "background|demographics_and_eligibility": "dc2af8bbbc9142720ccffa9aca1b929d655aba360ff6ed5db5c913991db19d04",
@@ -15,7 +15,7 @@
     "career|heali_ai": "68084544a55f3d02e163c057483b63ff283d7d67e245a0048ca182a31db5f2ba",
     "career|infineon": "d2a13bb92615dc289d8f027bc2ac4759292e4064d62ab9ee30c5c3e0490e2fd8",
     "career|inovexus": "454bbe691e3f946757f7291b919ba55b01138efc9c37c507b8638500e4c2851b",
-    "career|iscribehealth": "978201ed848e2420552b0350f17c5caf91b43953f104ade2103a89bfb85e3e12",
+    "career|iscribehealth": "80997a529b133c955c9d8addcd981f3058577e89836817e1e6d87f3d279873bf",
     "career|laika_studios": "4a9a76609c6196b1a269b7d1c390123420a344e89af13c7ed97602d7cc899f61",
     "career|snap": "3e8a10c5227cf81ed3652e60275378f0aaa04ac9b5609d5fe31025e20f4afb80",
     "career|viewplus_technologies": "7c8f3f376fe61fe240e84aacc5783cf379abf9151af4bdab8f0bee1107b73cbd",
@@ -48,7 +48,7 @@
     "stories|heali_launch_that_kept_slipping": "cd684617a56e93f0524e46455360feb8fc7be9fc4d893c7f3e571f0663d35c9c",
     "stories|heali_letting_someone_go": "89c31c2196c8a9fd9e1759cdcb59e5050b1ca1ea30a1afd65f95017d2146a4b3",
     "stories|heali_nutrition_engine": "aeec8482d4671d5018adf3c6542a09a742444dc11062d962b397a6ce0a5ddf13",
-    "stories|heali_overbuilt_before_validating": "14b5d8ca2afd3807218f5b8b8cd7116899165a708281de44f841f0943af49ad4",
+    "stories|heali_overbuilt_before_validating": "1462d1d24165ba78384c61c4894bd73a24a1dc0bd24ae6d8f497c4876016b966",
     "stories|how_i_became_a_pm": "6271d9583bbd4225222c7f5b7d2f2fe21c84d1d7185bb43dfa95805ad1a41547",
     "stories|how_i_ended_up_in_ai": "4695dd6de5e04e74c9f1140c1c93078fd787fdb91acd2361b77df189fc89ad3f",
     "stories|iscribe_azure_or_aws": "04606dad4d8adf1cf7b9a3338c3865b4faa1cf5304da99a367fd7945bf27c729",

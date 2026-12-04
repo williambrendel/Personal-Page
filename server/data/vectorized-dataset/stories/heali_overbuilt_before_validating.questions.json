@@ -3,38 +3,38 @@
   "sections": [
     {
       "range": [
-        169,
-        365
+        247,
+        443
       ],
       "questions": [
-        "What's the biggest mistake you made at Heali?",
-        "Why did you keep building at Heali instead of testing the idea first?",
-        "How did the overbuilding at Heali actually play out?",
-        "How do you think about building versus getting something in front of users?"
+        "What went wrong for you early at Heali?",
+        "Why did you keep building at Heali instead of testing with users?",
+        "What should you have done differently at Heali?",
+        "How do you think about building versus validating with users?"
       ]
     },
     {
       "range": [
-        404,
-        567
+        482,
+        645
       ],
       "questions": [
-        "What did overbuilding at Heali actually cost you?",
+        "What did building ahead of the market actually cost you at Heali?",
         "Why did that mistake hurt so much at Heali?",
-        "Was the stuff you overbuilt at Heali actually bad?"
+        "Was the work you built at Heali bad, or just not needed?"
       ]
     },
     {
       "range": [
-        628,
-        959
+        706,
+        1037
       ],
       "questions": [
-        "What did you learn from the Heali failure?",
-        "How did failing at Heali change the way you work?",
+        "What did you learn from overbuilding at Heali?",
+        "How do you work differently now after the Heali failure?",
         "How do you decide what to build first?",
-        "Why do you test small before going big?",
-        "When does a roadmap make you skeptical?"
+        "What's your view on long product roadmaps?",
+        "How far out is too far to plan without a feedback checkpoint?"
       ]
     }
   ]

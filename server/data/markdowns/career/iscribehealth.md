@@ -12,9 +12,9 @@ I owned engineering delivery, platform reliability, and production readiness acr
 
 I led the platform migration from .NET 4 to .NET 8, which cut production downtime by 70%. I also managed the authentication migration from Azure Entra ID to Auth0.
 
-## How did you get iScribeHealth to SOC 2 and HIPAA?
+## How did you get iScribeHealth to SOC 2 and HIPAA? Did you own the SOC 2 programme, or support it? Were you the compliance lead?
 
-I guided the organization to SOC 2 and HIPAA compliance, and oversaw remediation of 100% of the high-severity vulnerabilities surfaced by the company's first-ever penetration test.
+I owned it. I was the lead on SOC 2 Type II and HIPAA compliance — scope, evidence, the control work across the platform, and the auditor relationship — not a sponsor signing off on someone else's programme. I also ran the company's first-ever penetration test and oversaw remediation of 100% of the high-severity findings.
 
 ## What AI products did you ship at iScribeHealth?
 

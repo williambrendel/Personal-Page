@@ -8,8 +8,8 @@
       ],
       "questions": [
         "What was your role at iScribeHealth?",
-        "How long were you at iScribeHealth?",
-        "How many engineers did you lead at iScribeHealth?",
+        "When were you at iScribeHealth?",
+        "How big was the team you ran at iScribeHealth?",
         "How much budget did you manage at iScribeHealth?"
       ]
     },
@@ -19,10 +19,10 @@
         554
       ],
       "questions": [
-        "What were you responsible for at iScribeHealth?",
-        "Were you accountable for platform reliability at iScribeHealth?",
-        "Who did you work with on the roadmap at iScribeHealth?",
-        "How did you tie the technical roadmap to business goals at iScribeHealth?",
+        "What were you actually responsible for at iScribeHealth?",
+        "Were you responsible for reliability and keeping production stable at iScribeHealth?",
+        "Who did you work with most closely at iScribeHealth?",
+        "How did you connect engineering priorities to company goals at iScribeHealth?",
         "What growth target were you working toward at iScribeHealth?",
         "What kind of product were you building at iScribeHealth?"
       ]
@@ -33,49 +33,47 @@
         787
       ],
       "questions": [
-        "Tell me about the big platform migration you led at iScribeHealth.",
-        "How much did the .NET 8 migration cut production downtime?",
-        "What authentication migration did you manage at iScribeHealth?",
-        "Were you the one leading the migrations at iScribeHealth?"
+        "What was the .NET 4 to .NET 8 migration you led at iScribeHealth?",
+        "How much did you cut downtime at iScribeHealth?",
+        "What did you do with authentication at iScribeHealth?",
+        "Were you the one leading the platform work at iScribeHealth?"
       ]
     },
     {
       "range": [
-        844,
-        1023
+        922,
+        1244
       ],
       "questions": [
-        "Which compliance standards did you take iScribeHealth to?",
-        "What happened with the first pen test at iScribeHealth?",
-        "How did you get iScribeHealth through SOC 2 and HIPAA?",
-        "How did you handle the results of iScribeHealth's first pen test?",
-        "Were you the one who drove SOC 2 and HIPAA at iScribeHealth?"
+        "Were you actually the compliance lead at iScribeHealth, or just a sponsor?",
+        "How did you take iScribeHealth through SOC 2 Type II and HIPAA?",
+        "Did you run a penetration test at iScribeHealth?",
+        "What happened with the high-severity findings from the pen test?"
       ]
     },
     {
       "range": [
-        1078,
-        1279
+        1299,
+        1500
       ],
       "questions": [
-        "What AI stuff did you ship at iScribeHealth?",
-        "What were the AI coding suggestions you drove at iScribeHealth?",
-        "What kind of results did your AI coding suggestions get?",
+        "What was the E&M coding feature you delivered at iScribeHealth?",
+        "How much did your AI coding suggestions improve provider billing?",
         "What did you do with the Athena ambient scribe integration?",
-        "How many customers did your Athena integration cover?",
-        "Tell me about an AI project you drove that had measurable impact."
+        "How many customers did your Athena integration work cover?",
+        "Tell me about an AI product you drove to delivery."
       ]
     },
     {
       "range": [
-        1349,
-        1510
+        1570,
+        1731
       ],
       "questions": [
-        "Who did you hire at iScribeHealth?",
-        "Why did you bring on a Lead Engineer and a Product Manager at iScribeHealth?",
-        "How did you build your team at iScribeHealth?",
-        "How did you get product, engineering, and customer success on the same page at iScribeHealth?"
+        "Who did you bring onto the team at iScribeHealth?",
+        "Why did you hire a Lead Engineer and a Product Manager at iScribeHealth?",
+        "How did you build the team at iScribeHealth?",
+        "How did you get product, engineering, and customer success aligned at iScribeHealth?"
       ]
     }
   ]
