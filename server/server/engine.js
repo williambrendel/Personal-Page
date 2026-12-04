@@ -44,6 +44,21 @@ import { createEngine } from "@williambrendel/llms/src/pipelines/answer/engine.j
 import { companyLookup, HIRING, RECRUITER_REWRITE } from "./company-context.js";
 
 /**
+ * The request context this engine declares, and the labels the answer call
+ * sees it under.
+ *
+ * Exported because the label is what the model reads — it is prompt text,
+ * not configuration — and a measurement that wants to show the visitor
+ * what the system extracted has to use the same labels the answer gets, or
+ * it is showing something else. See scripts/measure-asked.js.
+ */
+const CONTEXT_FIELDS = Object.freeze([Object.freeze({
+  name: "company",
+  label: "The company the asker says they are recruiting for",
+  maxChars: 120,
+})]);
+
+/**
  * @returns {Promise<{ask: Function, store: object, resolver: object, analyzeQuery: Function}>}
  *   Idempotent — the first call builds, every later call returns the same engine.
  *
@@ -86,11 +101,7 @@ const getEngine = createEngine({
   // tailoring that belongs in the prompt.
   expansions: [{ when: HIRING, append: RECRUITER_REWRITE }],
 
-  context: [{
-    name: "company",
-    label: "The company the asker says they are recruiting for",
-    maxChars: 120,
-  }],
+  context: CONTEXT_FIELDS,
 
   // No gatherBudgetMs: since llms 2.11.0 the round defaults to the longest
   // action timeout + 500ms (floor 5000), so 8000 here gives 8500 and the
@@ -102,4 +113,4 @@ const getEngine = createEngine({
 // Both shapes, as the CommonJS version allowed: the default is the function
 // itself, and `getEngine` is the same function as a named export.
 export default getEngine;
-export { getEngine };
+export { getEngine, CONTEXT_FIELDS };

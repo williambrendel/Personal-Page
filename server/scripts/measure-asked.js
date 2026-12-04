@@ -43,13 +43,101 @@
  *
  * `searchedAs` appears only when the two strings differ, so its absence on
  * the two NO_HAIKU starters is correct — nothing was appended to those.
+ *
+ * ── The extracted context ────────────────────────────────────────────────
+ *
+ * Three different things reach the answer call, and reading one answer you
+ * cannot tell which of them it came from. So all three are printed:
+ *
+ *   extracted   what `detect` pulled out of the words, for free — the
+ *               company's name or the host of a URL. A regex; no model.
+ *   gathered    what the lookup came back with for that name: one
+ *               sentence about the company, from a real web search.
+ *   the block   the gathered sentence as the answer prompt actually
+ *               receives it — labelled, fenced, attributed to its source.
+ *               Built with the engine's own CONTEXT_FIELDS and llms' own
+ *               contextBlock, not a reconstruction, because the label is
+ *               prompt text and an approximation of it would be showing
+ *               something the model never saw.
+ *
+ * None of that touches retrieval. The block goes to the answer call only,
+ * which is the distinction server/server/engine.js exists to keep, and the
+ * reason it is worth seeing beside `searchedAs` rather than mixed into it.
+ *
+ * It is cached separately (`baselines/asked-context.json`) because it does
+ * not depend on which library state is installed: the same words extract
+ * the same name and the same name buys the same sentence. One web search
+ * per distinct company, once, rather than once per run.
  */
 import fs from "node:fs";
 import path from "node:path";
 
 import CONFIG from "../config.js";
-import getEngine from "../server/engine.js";
+import getEngine, { CONTEXT_FIELDS } from "../server/engine.js";
+import { companyLookup, detect, HIRING } from "../server/company-context.js";
+import { contextBlock } from "@williambrendel/llms/src/pipelines/context/block.js";
 import { PRODUCTION, SERVER_DIR } from "./eval-dataset.js";
+
+const CONTEXT_CACHE = path.join(SERVER_DIR, "baselines/asked-context.json");
+
+/**
+ * What the system pulled out of each question, and what it bought with it.
+ *
+ * Keyed on the lookup's own cache key so two questions naming the same
+ * company cost one search, which is what happens live too.
+ */
+const extractedContext = async () => {
+  if (fs.existsSync(CONTEXT_CACHE)) return JSON.parse(fs.readFileSync(CONTEXT_CACHE, "utf8")).rows;
+
+  const seen = new Map();
+  const rows = [];
+  for (const { q } of PRODUCTION) {
+    const found = detect(q);
+    let gathered = null;
+    if (found) {
+      if (!seen.has(found.key)) {
+        const raw = await companyLookup.run({ value: found.hint, signal: undefined });
+        // Calling `run` directly skips what llms' gated round does to the
+        // result, and the block is built from that, not from this. So do
+        // the same two things it does: attach the action's provenance —
+        // which is the attribution line the model reads, and reads as
+        // "undefined" without it — and cap the text at the action's own
+        // maxChars. Anything less faithful is a picture of a block the
+        // answer call never got.
+        const cap = companyLookup.limits.maxChars;
+        const text = String(raw?.text ?? "").trim();
+        seen.set(found.key, raw && text ? {
+          name: companyLookup.name,
+          provenance: companyLookup.provenance,
+          source: raw.source,
+          text: text.length > cap ? `${text.slice(0, cap - 1)}…` : text,
+          ...(raw.question ? { question: raw.question } : {}),
+        } : null);
+      }
+      gathered = seen.get(found.key);
+    }
+    // Exactly what the answer call receives, built the way the engine
+    // builds it. `found` is llms' url/name extraction, which this server
+    // does not configure, so it is empty here and that is accurate.
+    const block = found
+      ? contextBlock({
+        request: { company: found.hint },
+        fields: CONTEXT_FIELDS,
+        found: { urls: [], names: {} },
+        gathered: gathered ? [gathered] : [],
+      })
+      : "";
+    // Two gates, reported apart. HIRING decides whether a lookup is worth
+    // considering AND whether the rewrite is appended; the organisation
+    // match decides whether there is anything to look up. Reporting them
+    // as one line reads "HIRING did not fire" on a question where it did.
+    rows.push({ q, hiring: HIRING.test(q), found, gathered, block });
+    process.stdout.write(found ? "+" : ".");
+  }
+  process.stdout.write("\n");
+  fs.writeFileSync(CONTEXT_CACHE, `${JSON.stringify({ built: new Date().toISOString(), rows }, null, 1)}\n`);
+  return rows;
+};
 
 const file = (label) => path.join(SERVER_DIR, `baselines/asked-${label}.json`);
 
@@ -124,15 +212,51 @@ const main = async () => {
     return;
   }
   const [before, after] = have.map(l => JSON.parse(fs.readFileSync(file(l), "utf8")).rows);
+  const ctx = await extractedContext();
+
+  const wrap = (text, pad) => String(text)
+    .replace(/\s+/g, " ").trim()
+    .replace(/(.{86}\S*)\s/g, `$1\n${pad}`);
+
   for (const [i, b] of before.entries()) {
     const a = after[i];
-    console.log(`\n── ${b.truth}  ${b.q.slice(0, 68)}`);
-    console.log(`   told the model, before: "${b.corrected.slice(0, 120)}"`);
-    console.log(`   told the model, after:  "${a.corrected.slice(0, 120)}"`);
-    console.log(`   searched on, after:     "${(a.searchedAs || a.corrected).slice(0, 120)}"`);
-    console.log(`\n   BEFORE: ${b.answer.slice(0, 320)}`);
-    console.log(`\n   AFTER:  ${a.answer.slice(0, 320)}`);
-    console.log(`\n   sources: ${b.sources.join(", ") || "none"}  →  ${a.sources.join(", ") || "none"}`);
+    const c = ctx.find(x => x.q === b.q);
+    console.log(`\n${"─".repeat(92)}\n${b.truth}`);
+
+    console.log(`\n  THE QUESTION, as typed`);
+    console.log(`    ${wrap(b.q, "    ")}`);
+
+    console.log(`\n  EXTRACTED, free, by regex`);
+    console.log(`    HIRING:       ${c?.hiring ? "fired — the rewrite gets appended, a lookup is considered" : "did not fire"}`);
+    console.log(`    organisation: ${c?.found ? `${c.found.hint}   (cache key "${c.found.key}")` : "none named — nothing to look up"}`);
+
+    console.log(`\n  GATHERED, one web search`);
+    if (c?.gathered?.text) {
+      console.log(`    ${wrap(c.gathered.text, "    ")}`);
+      console.log(`    source: ${c.gathered.source}` +
+        (c.gathered.question ? `\n    steer:  ${c.gathered.question}` : "   steer: none (COMPANY_STEER is off)"));
+    } else {
+      console.log(`    nothing${c?.found ? " — the lookup came back empty" : ""}`);
+    }
+
+    console.log(`\n  THE BLOCK the answer call receives (retrieval never sees this)`);
+    if (c?.block) {
+      for (const line of c.block.trimEnd().split("\n")) console.log(`    | ${line}`);
+    } else {
+      console.log("    (none)");
+    }
+
+    console.log(`\n  THE QUERY RETRIEVAL RAN ON`);
+    console.log(`    before: ${wrap(b.searchedAs || b.corrected, "            ")}`);
+    console.log(`    after:  ${wrap(a.searchedAs || a.corrected, "            ")}`);
+    console.log(`\n  WHAT THE ANSWER CALL WAS TOLD THE QUESTION WAS`);
+    console.log(`    before: ${wrap(b.corrected, "            ")}`);
+    console.log(`    after:  ${wrap(a.corrected, "            ")}`);
+
+    console.log(`\n  BEFORE  ${wrap(b.answer, "          ")}`);
+    console.log(`\n  AFTER   ${wrap(a.answer, "          ")}`);
+    console.log(`\n  sources: ${b.sources.join(", ") || "none"}`);
+    console.log(`        →  ${a.sources.join(", ") || "none"}`);
   }
 };
 
