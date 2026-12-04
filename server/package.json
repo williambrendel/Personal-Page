@@ -53,7 +53,8 @@
     "measure-retry": "node scripts/measure-retry.js",
     "measure-asked": "node scripts/measure-asked.js",
     "measure-gates": "node scripts/measure-gates.js",
-    "measure-steer": "node scripts/measure-steer.js"
+    "measure-steer": "node scripts/measure-steer.js",
+    "measure-sector": "node scripts/measure-sector.js"
   },
   "author": "William Brendel",
   "license": "MIT",

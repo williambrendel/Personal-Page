@@ -53,6 +53,10 @@ GOAL
     indistinguishable from a hallucination at review time, and this corpus
     speaks in his name.
 
+    This bars new FACTS, not more general words for the facts that are
+    already there. Naming the category something in the section belongs to
+    is allowed, and the sector rule under "Derive variants" requires it.
+
     # Assign a register
 
     The register is what KIND of question this fact answers. It drives the
@@ -111,8 +115,10 @@ GOAL
 
         - Maximum 2 anchors.
         - 2 to 5 meaningful terms each.
-        - Range from broad to specific.
-        - Prefer proper nouns where the fact has them: employer, product,
+        - Range from broad to specific. Where the fact sits in a sector, the
+          broad anchor is the sector: "mental health care product",
+          "clinical documentation", "ad ranking infrastructure".
+        - Prefer proper nouns in the specific anchor: employer, product,
           technology, credential. "snap ar filter decision", "iscribe soc 2".
 
       # Derive variants
@@ -158,6 +164,26 @@ GOAL
             not contain "beauty", "score", or "filter". This forces coverage of
             visitors who describe the situation rather than name it.
 
+          - At least 1 variant must name the SECTOR this fact sits in, using
+            the words an outsider would use for the whole field rather than
+            the words this section uses for the particular thing. Someone who
+            arrived from a job description types "mental health care",
+            "digital health", "payments infrastructure", "online advertising",
+            "clinical software", "regulated industries". The section types
+            "Heali", "iScribeHealth", "the filter". Nothing in the corpus
+            bridges the two unless this variant does, so a question phrased at
+            sector level retrieves nothing at all — not a worse row, zero
+            rows.
+
+            This is a generalisation, not outside knowledge: climb from what
+            the section already says to the category that contains it. A
+            section about writing clinical notes for doctors licenses
+            "healthcare", "clinical", "patient records". It does not license
+            "HIPAA", "FDA", or a customer the section never names — those are
+            facts, and the rule above still bars them. If the section's
+            content places it in no sector at all, leave this variant out
+            rather than invent one.
+
         - Do NOT generate variants that are the section's own sentences
           lightly reworded. Those already retrieve well from the body vectors.
           Your job is the phrasings the body will never match.
@@ -167,3 +193,8 @@ GOAL
       Before emitting, read your rows against this: if a visitor asked the
       five most obvious interview questions this section could answer, would
       at least one row match each? If a standard question has no row, add it.
+
+      Then the sector check: if a visitor named only the field this section
+      sits in and nothing else — "what have you worked on in mental health
+      care?" — would any row here match? If the section belongs to a sector
+      and no row says so, the rows are not finished.
