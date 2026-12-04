@@ -52,7 +52,8 @@
     "check-scorer": "node scripts/check-scorer.js",
     "measure-retry": "node scripts/measure-retry.js",
     "measure-asked": "node scripts/measure-asked.js",
-    "measure-gates": "node scripts/measure-gates.js"
+    "measure-gates": "node scripts/measure-gates.js",
+    "measure-steer": "node scripts/measure-steer.js"
   },
   "author": "William Brendel",
   "license": "MIT",
