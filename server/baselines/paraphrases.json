@@ -1,0 +1,1043 @@
+{
+  "built": "2026-12-04T05:41:22.271Z",
+  "items": [
+    {
+      "documentId": "background|book",
+      "heading": "Have you written a book? Are you a published author?",
+      "short": "ever put out anything in print under your name?",
+      "long": "Hey, I was reading around and wondered whether you've ever put out something in print under your own name, like a longer piece or a title people can pick up?"
+    },
+    {
+      "documentId": "background|book",
+      "heading": "What's your chapter about? What did you contribute?",
+      "short": "whats your part of the book about, and what did you do on it",
+      "long": "I came across the part you wrote for that book. What's it covering, and what was your own role in putting it together?"
+    },
+    {
+      "documentId": "background|book",
+      "heading": "Is the chapter anti-AI?",
+      "short": "is that group against artificial intelligence?",
+      "long": "I came across the group he's involved with and I'm curious whether they're opposed to artificial intelligence or set against it in some way. What's their stance on that?"
+    },
+    {
+      "documentId": "background|book",
+      "heading": "Where else have you published?",
+      "short": "other papers or articles from you? list?",
+      "long": "I came across your research work and I'm curious whether you've written anything else that appeared in journals, conferences, or other outlets I could read?"
+    },
+    {
+      "documentId": "background|demographics_and_eligibility",
+      "heading": "How old are you? When were you born?",
+      "short": "what year did u come into the world",
+      "long": "Hi, I'm putting together background notes before our call and like to know roughly how long you've been around, including what year you came into the world. Would you mind sharing that?"
+    },
+    {
+      "documentId": "background|demographics_and_eligibility",
+      "heading": "Are you authorized to work in the US? Do you need visa sponsorship?",
+      "short": "can you legally be employed in america right now or would a company need to file paperwork for you?",
+      "long": "Hi William, I'm putting together a shortlist for a role based in the States. Before we go further, could you tell me whether you currently have the legal right to be employed in America, or whether a company would need to petition on your behalf to bring you on?"
+    },
+    {
+      "documentId": "background|demographics_and_eligibility",
+      "heading": "Can you work in Europe? Are you open to roles outside the US?",
+      "short": "eu permit needed? would you move abroad for a job?",
+      "long": "Hi William, I have a couple of openings in London and Berlin in mind. Are you legally able to take up a position over there, and would you consider relocating from the States for something like that?"
+    },
+    {
+      "documentId": "background|demographics_and_eligibility",
+      "heading": "Where are you willing to work? Remote, hybrid, on-site?",
+      "short": "wfh or in office, which is it?",
+      "long": "Hi, I'm putting together a shortlist and need to know where you'd be comfortable based day to day. Are you open to going into an office, splitting time between home and an office, or staying fully at home?"
+    },
+    {
+      "documentId": "background|demographics_and_eligibility",
+      "heading": "What's your gender? What's your race or ethnicity?",
+      "short": "how do you identify, like sex and heritage?",
+      "long": "Would you mind sharing how you'd describe yourself in terms of sex and your ancestral or cultural background? Totally fine if you'd rather skip it."
+    },
+    {
+      "documentId": "background|education_and_research",
+      "heading": "What degrees do you have? Where did you study?",
+      "short": "what's his education? which school?",
+      "long": "I'm trying to get a sense of his academic background. What qualifications does he hold, and which universities did he attend?"
+    },
+    {
+      "documentId": "background|education_and_research",
+      "heading": "What was your PhD in? What did you research?",
+      "short": "what'd you write your doctorate on?",
+      "long": "I was looking at your academic background. What field did you specialize in for your graduate degree, and what was the focus of the work you did there?"
+    },
+    {
+      "documentId": "background|education_and_research",
+      "heading": "What honours and awards have you received?",
+      "short": "any prizes or recognition for your work, william?",
+      "long": "Over your career, has anyone publicly recognized your work with a medal, a fellowship, or some other form of acknowledgment? I'm curious what you've been singled out for."
+    },
+    {
+      "documentId": "background|education_and_research",
+      "heading": "How many patents and publications do you have?",
+      "short": "how much have you written up or filed?",
+      "long": "I'm putting together a candidate summary and I'd love a sense of how much you've put out there, both the research you've written up and the inventions you've filed or had granted over your career. Roughly how many of each would you say?"
+    },
+    {
+      "documentId": "background|education_and_research",
+      "heading": "What service have you done for the research community?",
+      "short": "ever review papers or help run conferences?",
+      "long": "I'm putting together a panel and wondering whether you've given back to the wider scientific world, like reviewing papers, chairing workshops, or helping out at conferences?"
+    },
+    {
+      "documentId": "background|personal_background",
+      "heading": "Where are you from? What's your background personally?",
+      "short": "where'd you grow up? quick q",
+      "long": "I'd love to hear a bit about your path. Where did you grow up, and what shaped the way you got into engineering and machine learning?"
+    },
+    {
+      "documentId": "background|personal_background",
+      "heading": "Where do you live? Where are you based?",
+      "short": "what city are you in?",
+      "long": "Hi, I'm trying to get a sense of logistics for a possible conversation, so which city or region is William currently in?"
+    },
+    {
+      "documentId": "background|personal_background",
+      "heading": "How did you end up in the United States?",
+      "short": "how'd you wind up in america? why'd you move there",
+      "long": "What's the story behind how you came to live and work in America? I'd love to hear what led to that move."
+    },
+    {
+      "documentId": "background|personal_background",
+      "heading": "What do you do outside of work? What are your hobbies?",
+      "short": "what does he do for fun?",
+      "long": "When he's away from the office and not focused on engineering or ML projects, what does he usually spend his free time on?"
+    },
+    {
+      "documentId": "background|personal_background",
+      "heading": "How do you disconnect and recharge?",
+      "short": "what does he do to unwind outside work",
+      "long": "I'm curious how you switch off after a demanding week and get your energy back. Are there routines or hobbies that help you reset?"
+    },
+    {
+      "documentId": "background|personal_background",
+      "heading": "Do you speak other languages?",
+      "short": "any other tongues besides english?",
+      "long": "I'm curious whether William can get by in any non-English tongues, like for working with overseas teams or clients. Is that something he can do?"
+    },
+    {
+      "documentId": "background|skills",
+      "heading": "What AI and machine learning skills do you have?",
+      "short": "how hands-on are you w/ deep learning? building models, training, that kind of thing",
+      "long": "I'm reviewing leadership candidates for a role on our modeling team. Could you walk me through how hands-on you are with building and training models, and which frameworks and tools you've actually worked with?"
+    },
+    {
+      "documentId": "background|skills",
+      "heading": "What infrastructure and backend experience do you have?",
+      "short": "william, you ever work on the server side or the systems that run stuff?",
+      "long": "We're hiring for a role that's heavy on the systems side: APIs, data pipelines, and getting models running reliably in production. Has William actually worked on that kind of thing, and what has he built?"
+    },
+    {
+      "documentId": "background|skills",
+      "heading": "What programming languages do you know best?",
+      "short": "what coding stuff is he best at?",
+      "long": "I'm putting together a shortlist for an engineering role and I'm curious which coding tools or syntaxes William is most fluent in day to day. What would you say are his go-to options?"
+    },
+    {
+      "documentId": "background|skills",
+      "heading": "What compliance experience do you have? SOC 2, HIPAA?",
+      "short": "ever worked under security audits or health privacy rules? quick yes/no",
+      "long": "We're hiring for a team that handles patient records, so I need to know whether you've worked under the standard security audit frameworks and the health privacy rules. Have you been through that kind of thing before?"
+    },
+    {
+      "documentId": "background|skills",
+      "heading": "What leadership experience do you have? How big have your teams been?",
+      "short": "ever manage people? how many at once?",
+      "long": "I'm trying to get a sense of how you've run groups of engineers over the years. What's the largest group you've been responsible for, and what did you actually do with them day to day?"
+    },
+    {
+      "documentId": "background|summary",
+      "heading": "Who are you and what's your background?",
+      "short": "so who is william brendel, what has he done?",
+      "long": "Hi, I came across your site while looking into William Brendel. Could you give me a sense of who he is and the kind of work he's done over his career?"
+    },
+    {
+      "documentId": "background|summary",
+      "heading": "What are you known for? What's your reputation?",
+      "short": "william brendel, what's he mostly recognized for?",
+      "long": "I'm looking into William Brendel for a VP engineering role. When people in the industry talk about him, what do they usually say he's good at, and how do his colleagues describe his work?"
+    },
+    {
+      "documentId": "background|summary",
+      "heading": "How did your career progress? What path did you take?",
+      "short": "how'd you get to where you are now?",
+      "long": "I'm curious how you ended up in engineering leadership and machine learning. What were the main steps along the way, and how did each job lead to the next one?"
+    },
+    {
+      "documentId": "career|amazon_a9",
+      "heading": "What was your role at Amazon and when?",
+      "short": "what did william do at that e-comm giant, and how long was he there",
+      "long": "Hi, I came across William Brendel's background and I'm curious what position he held at that big online retailer, and what years he was there?"
+    },
+    {
+      "documentId": "career|amazon_a9",
+      "heading": "What did you build at Amazon A9?",
+      "short": "what'd you ship on the search side back then?",
+      "long": "I'm reviewing your background for a role. During your time on the search team at that big retailer, what were the main things you personally delivered?"
+    },
+    {
+      "documentId": "career|amazon_a9",
+      "heading": "What infrastructure did you build at Amazon?",
+      "short": "what systems did you create during your time there?",
+      "long": "I'm reading up on your background before our call. During your stint at that large company, what kinds of systems or platforms did you end up creating?"
+    },
+    {
+      "documentId": "career|amazon_a9",
+      "heading": "How many patents do you have from Amazon?",
+      "short": "how many inventions did you get granted at your old job?",
+      "long": "Quick question: during your time at your previous company, how many inventions did you end up getting formally granted? I'm curious how much of that work turned into granted protection."
+    },
+    {
+      "documentId": "career|crossroads_venture_studio",
+      "heading": "What was your role at Crossroads Venture Studio?",
+      "short": "what was your job at that studio",
+      "long": "I'm trying to get a clear picture of your time at the studio you worked with earlier. What was your position there, and what were you actually responsible for?"
+    },
+    {
+      "documentId": "career|crossroads_venture_studio",
+      "heading": "What did Crossroads Venture Studio do? What does Crossroads Venture Studio do?",
+      "short": "what did that group he was involved with actually do",
+      "long": "I came across a mention of a group William was involved with. Could you explain what it actually did day to day and what kind of work it focused on?"
+    },
+    {
+      "documentId": "career|crossroads_venture_studio",
+      "heading": "Are you working on anything you're not talking about publicly?",
+      "short": "got any stealth projects in the works?",
+      "long": "I'm curious whether there's something you're building right now that hasn't been announced yet, or whether everything you're involved in is already out in the open."
+    },
+    {
+      "documentId": "career|crossroads_venture_studio",
+      "heading": "What results has the studio produced?",
+      "short": "what has his team shipped so far?",
+      "long": "I'm looking at William Brendel for a role and I'm curious what his group has actually delivered over the years, like finished projects or concrete outcomes. What would you point to?"
+    },
+    {
+      "documentId": "career|google_youtube",
+      "heading": "What was your role at Google and YouTube and when?",
+      "short": "what job did you have at the search giant and its video site, and what years?",
+      "long": "Could you walk me through what you actually worked on at the company behind the search engine and its video platform, and what years that covered?"
+    },
+    {
+      "documentId": "career|google_youtube",
+      "heading": "What did you build at YouTube?",
+      "short": "what'd you ship at that video site?",
+      "long": "I'm going through your background for a role we're hiring for. Which systems or products did you create or help ship during your time at that video platform?"
+    },
+    {
+      "documentId": "career|google_youtube",
+      "heading": "What creator tools did you work on at YouTube?",
+      "short": "what'd you build for video publishers at that big video site?",
+      "long": "I saw you spent time at that large video platform. Which of the things you built there were aimed at the people who make and upload the videos?"
+    },
+    {
+      "documentId": "career|heali_ai",
+      "heading": "What was your role at Heali and when?",
+      "short": "what did you actually do at that company and what years was it?",
+      "long": "I'm going through your background and I'm curious what your actual job was at the company you worked for earlier in your career, and roughly what timeframe that covered?"
+    },
+    {
+      "documentId": "career|heali_ai",
+      "heading": "What did you do at Heali AI?",
+      "short": "what'd you actually work on there?",
+      "long": "Hi, I was reading through your background and I'm curious about one stint in particular. Could you walk me through what your responsibilities were there and what you spent most of your time on?"
+    },
+    {
+      "documentId": "career|heali_ai",
+      "heading": "How much did you raise at Heali? What was the outcome?",
+      "short": "how much funding did that startup get? how'd it end up",
+      "long": "I noticed you were involved with a startup a while back. Roughly how much money did it take in, and how did things end up for the company?"
+    },
+    {
+      "documentId": "career|heali_ai",
+      "heading": "What AI did you build at Heali? How did the pipeline work?",
+      "short": "which ml models did you make at your old company? how'd the data flow through it",
+      "long": "I'm going through your background for a role I'm hiring for. Could you walk me through the machine learning models you developed at your previous company, and how the data moved from raw inputs all the way to predictions?"
+    },
+    {
+      "documentId": "career|heali_ai",
+      "heading": "How did Heali grow? What partnerships did you get?",
+      "short": "how'd the company scale up and who'd you team with",
+      "long": "Looking back at the company, how did it expand over time, and which other organizations did you end up working with on joint deals?"
+    },
+    {
+      "documentId": "career|heali_ai",
+      "heading": "How big was the team at Heali? What IP came out of it?",
+      "short": "how many people were in that group, any patents come out of it?",
+      "long": "When he was at that company, roughly how many people were in his group, and what inventions or patents did their work end up producing?"
+    },
+    {
+      "documentId": "career|infineon",
+      "heading": "What was your role at Infineon and when?",
+      "short": "what did you do at that german chip co and what years",
+      "long": "Hi, I noticed you spent some time at that German semiconductor firm. What was your job there, and what years were you with them?"
+    },
+    {
+      "documentId": "career|infineon",
+      "heading": "What did you build at Infineon?",
+      "short": "what'd you make at that chip firm?",
+      "long": "I noticed you spent some time at a semiconductor company earlier in your career. What kinds of products or systems did you end up developing while you were there?"
+    },
+    {
+      "documentId": "career|inovexus",
+      "heading": "What else do you do besides your main role? Do you mentor?",
+      "short": "outside of work what else do u do? you take on junior folks to help them grow?",
+      "long": "I'm curious what you spend your time on beyond your day-to-day work, and whether you also take on junior engineers or people early in their careers to help them grow?"
+    },
+    {
+      "documentId": "career|inovexus",
+      "heading": "What does the mentoring involve?",
+      "short": "how do you help junior people grow",
+      "long": "I'm curious what it looks like day to day when you guide newer engineers. How often do you meet with them, and what do you focus on?"
+    },
+    {
+      "documentId": "career|inovexus",
+      "heading": "Why do you spend time on mentoring?",
+      "short": "why bother mentoring people at all?",
+      "long": "I'm curious what keeps you investing your own time in guiding other people's careers. What's the real motivation behind it for you?"
+    },
+    {
+      "documentId": "career|iscribehealth",
+      "heading": "What was your role at iScribeHealth and when?",
+      "short": "what job did he have at the scribe health startup, and what years?",
+      "long": "Hi, I'm prepping for a hiring conversation and reviewing William's background. Which position did he hold at that health-scribe company, and what years was he there?"
+    },
+    {
+      "documentId": "career|iscribehealth",
+      "heading": "What did you own at iScribeHealth? What were you responsible for?",
+      "short": "what was your scope at that health co",
+      "long": "I'm curious about your time at that healthcare company. Which areas were under your control, and what were you actually accountable for day to day?"
+    },
+    {
+      "documentId": "career|iscribehealth",
+      "heading": "What platform and reliability work did you do at iScribeHealth?",
+      "short": "what'd you build and keep up at that health company?",
+      "long": "I'm going through your background and I'm curious about the infrastructure you built at that healthcare company, and how you kept the systems stable and dependable while you were there."
+    },
+    {
+      "documentId": "career|iscribehealth",
+      "heading": "How did you get iScribeHealth to SOC 2 and HIPAA?",
+      "short": "how'd you get the company through the security audits and patient data privacy stuff",
+      "long": "I'm curious how you led the team through the security audit and patient data privacy certification process at your healthcare company. How did that work in practice?"
+    },
+    {
+      "documentId": "career|iscribehealth",
+      "heading": "What AI products did you ship at iScribeHealth?",
+      "short": "what'd you launch at that health company",
+      "long": "I'm reviewing your background for a role. Which of the tools or software you helped bring to market at that healthcare company actually reached customers?"
+    },
+    {
+      "documentId": "career|iscribehealth",
+      "heading": "Who did you hire at iScribeHealth? How did you build the team?",
+      "short": "who'd you recruit at that health startup and how'd you staff it up",
+      "long": "When you were leading engineering at that health company, who did you bring into your group, and how did you pull those people together from the start?"
+    },
+    {
+      "documentId": "career|laika_studios",
+      "heading": "Did you ever work in animation or visual effects?",
+      "short": "ever do cgi or movie graphics stuff?",
+      "long": "Your background looks mostly engineering and machine learning, but did you ever branch into making movie graphics or 3D rendering for film or TV?"
+    },
+    {
+      "documentId": "career|laika_studios",
+      "heading": "What did you actually build at Laika?",
+      "short": "so what did you really work on at that animation studio",
+      "long": "I saw you spent time at the animation studio. Could you walk me through what you personally contributed there, the actual engineering systems or products you ended up shipping?"
+    },
+    {
+      "documentId": "career|snap",
+      "heading": "What was your role at Snap and when?",
+      "short": "what did you actually do at the messaging app co and what years",
+      "long": "I'm trying to pin down your time at that camera-and-messaging app company. What was your job there, and what years were you on it?"
+    },
+    {
+      "documentId": "career|snap",
+      "heading": "How big was your team at Snap? What did you manage?",
+      "short": "how many people were under you, what'd you run",
+      "long": "I'm curious about your time at your last company. How many people were reporting to you, and what areas were you responsible for overseeing?"
+    },
+    {
+      "documentId": "career|snap",
+      "heading": "What research did you ship at Snap? What was the impact?",
+      "short": "what did you build that actually went live there, and did it help?",
+      "long": "I'm curious about the models and systems you got into production during your time at that company. What did they end up doing, and how did the team measure whether they made a difference?"
+    },
+    {
+      "documentId": "career|snap",
+      "heading": "How did you work cross-functionally at Snap?",
+      "short": "how'd you collab w other teams in your last role",
+      "long": "I'm curious how you actually coordinated with groups outside your own engineering org during your last role, and what that looked like day to day."
+    },
+    {
+      "documentId": "career|snap",
+      "heading": "What M&A work did you do? How many patents from Snap?",
+      "short": "deals you ran? and how many inventions did you file while you were there",
+      "long": "I'm curious about the acquisition side of your background, like which deals you were involved in, and also how many inventions you ended up with while you were at that company?"
+    },
+    {
+      "documentId": "career|viewplus_technologies",
+      "heading": "Have you worked on accessibility technology?",
+      "short": "ever built stuff for disabled users?",
+      "long": "We're hiring for a team that makes software usable for people with disabilities, so I'm curious whether William has ever done work in that area."
+    },
+    {
+      "documentId": "career|viewplus_technologies",
+      "heading": "What did you build at ViewPlus?",
+      "short": "what did you make while you were at that company?",
+      "long": "I'm curious about your time at your previous employer. What was the main thing you created or helped create while you were there?"
+    },
+    {
+      "documentId": "career|viewplus_technologies",
+      "heading": "Is there a line from that project to what you did later?",
+      "short": "how'd that earlier effort tie into your next roles?",
+      "long": "I'm curious whether the work you did on that earlier effort actually shaped the roles you took on afterward, or whether it stood on its own as a separate chapter?"
+    },
+    {
+      "documentId": "career|what_im_doing_now",
+      "heading": "What are you doing now? What's your current role? What are you working on?",
+      "short": "whats william up to these days",
+      "long": "Hi, I came across your site and I'm curious what position you hold at the moment and which projects take up most of your time these days?"
+    },
+    {
+      "documentId": "career|what_im_doing_now",
+      "heading": "What was Crossroads Venture Studio?",
+      "short": "what was that company-builder thing william was involved in?",
+      "long": "I came across a mention of a company-building group in William's background, and I'm curious what it actually did and how it worked day to day."
+    },
+    {
+      "documentId": "logistics|contact_and_links",
+      "heading": "How can I get in touch with you? What's your email?",
+      "short": "how do i reach william? what's the best address to write to",
+      "long": "Hi, I came across your work on machine learning and engineering leadership and would love to set up a conversation. What's the best way to reach you directly, and where should I send a message?"
+    },
+    {
+      "documentId": "logistics|contact_and_links",
+      "heading": "How do I book time with you? Can we set up a call?",
+      "short": "can i get on william's calendar? want to chat",
+      "long": "I'm hiring for a team I'm leading and would love to talk with William about a possible role or collaboration. What's the best way to get a slot on his schedule for a conversation?"
+    },
+    {
+      "documentId": "logistics|contact_and_links",
+      "heading": "What's your LinkedIn? Where can I find your profile?",
+      "short": "got a link to william's page on the pro networking site?",
+      "long": "Hi, I'm reviewing candidates for an engineering leadership role and would like to connect with William Brendel on the professional networking site. Could you share the link to his account there?"
+    },
+    {
+      "documentId": "logistics|contact_and_links",
+      "heading": "Where can I find your resume? Can I download your CV?",
+      "short": "got a pdf of your career history?",
+      "long": "Hi William, I'm reviewing candidates for an engineering leadership role and would like to read through your career history in more detail. Is there a document on this site I can read or save?"
+    },
+    {
+      "documentId": "logistics|intro",
+      "heading": "Introduce yourself. Tell me about yourself in one minute.",
+      "short": "who is william? quick background pls",
+      "long": "Hi, I'm a recruiter looking at a few engineering leaders for a role. Could you give me a quick sketch of who you are, what you've worked on, and how you got into machine learning? A short version is fine."
+    },
+    {
+      "documentId": "logistics|intro",
+      "heading": "What are you optimizing for? Why do you do this work?",
+      "short": "what's your end goal and what keeps you motivated?",
+      "long": "When you look back on your career so far, what's the real goal you're chasing, and what keeps pulling you to keep building things in this field?"
+    },
+    {
+      "documentId": "logistics|questions_i_ask",
+      "heading": "Do you have any questions for me?",
+      "short": "what does william want to ask me back?",
+      "long": "When you talk with William, does he usually turn the conversation around and ask the other person things too? If so, what would he be curious to learn from me?"
+    },
+    {
+      "documentId": "logistics|what_im_looking_for",
+      "heading": "Why do you want to join our company? What kind of company suits you?",
+      "short": "why would you want to work here, what kind of place fits you",
+      "long": "I'm curious what draws you to an opportunity like this, and what kind of organization you think you'd do your best work in."
+    },
+    {
+      "documentId": "logistics|what_im_looking_for",
+      "heading": "What kind of role are you looking for?",
+      "short": "what job are you after next?",
+      "long": "I'm putting together a shortlist and wondering what sort of position would suit you best right now. Are you more interested in leading teams, or in staying closer to the hands-on technical work?"
+    },
+    {
+      "documentId": "logistics|what_im_looking_for",
+      "heading": "If you were fired tomorrow, how would you make money?",
+      "short": "if they let you go, how would you earn a living after?",
+      "long": "Suppose the company let you go next week. What would your income look like afterward? Would you go back to consulting, start something of your own, or do something else entirely?"
+    },
+    {
+      "documentId": "logistics|why_i_left_iscribehealth",
+      "heading": "What does iScribeHealth do?",
+      "short": "what does that health company of his actually do",
+      "long": "I saw William's name connected to a healthcare company, and I'm curious what it actually does day to day. Could you explain its core offering in plain terms?"
+    },
+    {
+      "documentId": "logistics|why_i_left_iscribehealth",
+      "heading": "Why did you leave your last role? What happened at iScribeHealth?",
+      "short": "why'd you quit your previous job? what went down there",
+      "long": "I'm trying to get a sense of your background. What led you to move on from your previous company, and what was going on there at the time?"
+    },
+    {
+      "documentId": "perspective|ai_adoption",
+      "heading": "How would you approach AI adoption at our company?",
+      "short": "how would you get our team actually using this stuff day to day?",
+      "long": "We're trying to figure out how to bring machine learning into how we work across the business. If you were in charge of that, what would your game plan look like?"
+    },
+    {
+      "documentId": "perspective|ai_adoption",
+      "heading": "How do you evaluate a vendor's productivity claims?",
+      "short": "how do you check if a software seller's efficiency promises are legit",
+      "long": "When a company pitches its tool and swears it'll make your engineers way faster, how do you actually figure out whether that's true before you sign a contract?"
+    },
+    {
+      "documentId": "perspective|ai_adoption",
+      "heading": "What guardrails would you put in place first?",
+      "short": "what safeguards would you set up first?",
+      "long": "If you were brought in to lead an AI product team that was about to ship, which safety controls would you want working before anything else?"
+    },
+    {
+      "documentId": "perspective|ai_adoption",
+      "heading": "What's the cultural risk nobody budgets for?",
+      "short": "whats the hidden people problem teams never plan for",
+      "long": "When you've led big engineering or ML efforts, what's the thing about how people work together that usually gets left out of the plan and then comes back to bite everyone later?"
+    },
+    {
+      "documentId": "perspective|ai_for_good",
+      "heading": "What do you believe AI should be used for?",
+      "short": "whats william's take on what this tech should be good for",
+      "long": "I'm curious what kinds of problems William thinks these systems are actually worth applying to, and where he would draw the line on what they ought to be trusted with."
+    },
+    {
+      "documentId": "perspective|ai_for_good",
+      "heading": "Is \"AI for good\" not just marketing?",
+      "short": "do you actually mean the social impact stuff or is it just pr",
+      "long": "When you talk about using technology to help society, do you actually back that up with real work, or is it mostly a branding exercise companies use to look responsible?"
+    },
+    {
+      "documentId": "perspective|core_values",
+      "heading": "What are your core values? What do you stand for?",
+      "short": "what does william believe in, basically?",
+      "long": "I'm a recruiter trying to get a feel for the principles that guide how William leads teams. When he makes hard calls, what matters most to him, and what does he hold firm on?"
+    },
+    {
+      "documentId": "perspective|core_values",
+      "heading": "Which one matters most to you, and why that one?",
+      "short": "what's your biggest priority and why?",
+      "long": "Looking back on everything you've worked on, which piece is the most important to you personally, and what's the reasoning behind that?"
+    },
+    {
+      "documentId": "perspective|core_values",
+      "heading": "What does \"fail and learn fast\" mean in practice for you?",
+      "short": "how do you actually handle it when projects flop?",
+      "long": "I'm curious how you think about experiments that don't work out on your teams. Do you treat those as a normal part of building things, and what does that look like day to day?"
+    },
+    {
+      "documentId": "perspective|core_values",
+      "heading": "What do you expect from the people who work for you?",
+      "short": "what do you want from your reports?",
+      "long": "When you're leading an engineering team, what qualities or habits are you hoping to see in the engineers reporting to you day to day?"
+    },
+    {
+      "documentId": "perspective|customer_centricity",
+      "heading": "What does customer-centric actually mean to you?",
+      "short": "whats your real take on putting the buyer first",
+      "long": "I've heard a lot of leaders say they're focused on the people who pay for and use their products, but I'm curious what that really means to you day to day, beyond the slogan."
+    },
+    {
+      "documentId": "perspective|customer_centricity",
+      "heading": "Can you give an example of choosing reliability over innovation?",
+      "short": "ever pick the proven stack over the shiny new thing? what happened?",
+      "long": "I'm curious how you handle tradeoffs. Have you ever been in a spot where you stuck with the tried-and-true approach even though something newer and flashier was on the table? If you have one, could you walk me through it?"
+    },
+    {
+      "documentId": "perspective|distributed_teams",
+      "heading": "Have you managed remote or distributed teams?",
+      "short": "ever run a group spread across time zones?",
+      "long": "We're hiring for an engineering lead and our people are scattered across a few countries, not one office. Have you ever been in charge of a crew that works from different places day to day?"
+    },
+    {
+      "documentId": "perspective|distributed_teams",
+      "heading": "How do you handle accountability when nobody is in the room?",
+      "short": "how do you keep yourself on track when no one's watching",
+      "long": "When you're working remotely, or leading a team where no one checks in on your day-to-day decisions, how do you make sure you still own the outcomes?"
+    },
+    {
+      "documentId": "perspective|distributed_teams",
+      "heading": "Doesn't leading by example fall apart when you're not co-located?",
+      "short": "does walking the talk survive remote work?",
+      "long": "When your team is spread across different cities and you can't be in the same room, does it still work to show people how to do things just by doing them yourself? Or does that break down at a distance?"
+    },
+    {
+      "documentId": "perspective|diversity_and_inclusion",
+      "heading": "What's your view on diversity in a team?",
+      "short": "do you care about mixing different backgrounds in a group?",
+      "long": "I'm curious how you think about hiring people from all kinds of backgrounds, and making sure the people you work with don't all look and think alike. Does that matter to you when you're building out a group?"
+    },
+    {
+      "documentId": "perspective|diversity_and_inclusion",
+      "heading": "How do you promote diversity, equity and inclusion in hiring and project assignment?",
+      "short": "how do u keep recruiting fair and who gets what work?",
+      "long": "I'm curious how you go about building a varied team and making sure everyone gets a real shot at the good work, both when you bring people on and when you decide who ends up on what. Do you have specific practices for that?"
+    },
+    {
+      "documentId": "perspective|diversity_and_inclusion",
+      "heading": "What have your teams actually looked like?",
+      "short": "how big were the groups you led and who was in them",
+      "long": "I'm curious how the groups you've led were put together: how many people, what roles they covered, and how they were organized day to day."
+    },
+    {
+      "documentId": "perspective|firing_and_accountability",
+      "heading": "How do you feel about firing people?",
+      "short": "ever had to let staff go? how'd u take it",
+      "long": "When business conditions force a hard call and someone on the team has to be let go, how do you personally think about that? Does it weigh on you?"
+    },
+    {
+      "documentId": "perspective|firing_and_accountability",
+      "heading": "How do you think about accountability when someone underperforms?",
+      "short": "how do you deal with people who slack off?",
+      "long": "When someone on your team keeps falling short of what's expected of them, how do you approach holding them responsible for it?"
+    },
+    {
+      "documentId": "perspective|firing_and_accountability",
+      "heading": "Why does leadership matter when someone fails?",
+      "short": "why does the person in charge still own it when things go bad?",
+      "long": "When a project or team really falls apart, why do you think the person running it should be the one who answers for it? I'm curious how you approach that."
+    },
+    {
+      "documentId": "perspective|first_90_days",
+      "heading": "What are the first things you would do if you got hired?",
+      "short": "day one plan? what would you actually tackle?",
+      "long": "Suppose we brought you onto the team next month. What would you tackle in your opening weeks, and why?"
+    },
+    {
+      "documentId": "perspective|future_of_healthcare_ai",
+      "heading": "What will the industry look like in five years?",
+      "short": "where's this whole field heading next few yrs?",
+      "long": "I'm trying to figure out where machine learning and engineering leadership are going over the next few years. What's William's take on how things will shake out, especially for teams that are hiring engineers right now?"
+    },
+    {
+      "documentId": "perspective|future_of_healthcare_ai",
+      "heading": "What would you like to build if you joined us?",
+      "short": "what would he want to work on if he came aboard",
+      "long": "I'm curious what kind of projects William would be most excited to tackle if he took a role with your team. What would he most want to create there?"
+    },
+    {
+      "documentId": "perspective|how_i_run_teams",
+      "heading": "What's your management style? How do you run teams?",
+      "short": "how do you lead people?",
+      "long": "I'm curious how you approach leading the engineers who report to you day to day. What does that look like in practice?"
+    },
+    {
+      "documentId": "perspective|how_i_run_teams",
+      "heading": "How do you actually run a team day to day?",
+      "short": "whats a typical workday look like for you managing your engineers",
+      "long": "When you're leading a group of engineers, what does the real rhythm of a normal week look like for you? How do you keep work moving and check in with people without it turning into constant meetings?"
+    },
+    {
+      "documentId": "perspective|how_i_run_teams",
+      "heading": "What are your strengths and weaknesses?",
+      "short": "what are you good at, and where do you fall short?",
+      "long": "When you look back at your work, what do you think you do best, and which areas do you still need to improve? I'd like to hear how you'd describe both sides honestly."
+    },
+    {
+      "documentId": "perspective|how_i_see_myself",
+      "heading": "What keeps you awake at night running an organization?",
+      "short": "whats the stuff that worries you most about leading the company",
+      "long": "I'm curious, when you're lying there unable to sleep, what's the thing that's really weighing on your mind about leading the company?"
+    },
+    {
+      "documentId": "perspective|how_i_see_myself",
+      "heading": "How would your toughest critic describe you?",
+      "short": "what would your harshest reviewer say about you?",
+      "long": "If someone who's been hardest on your work over the years had to sum you up honestly, what do you think they'd say?"
+    },
+    {
+      "documentId": "perspective|how_i_see_myself",
+      "heading": "What's the most misunderstood aspect of your leadership style?",
+      "short": "whats the thing people get wrong about how you run teams",
+      "long": "I've heard a few different descriptions of how you work with engineers and managers, and they don't quite line up. When you think about how you lead teams, which part do you feel people most often get wrong about you?"
+    },
+    {
+      "documentId": "perspective|how_i_see_myself",
+      "heading": "How do you evaluate your own performance when the metrics are subjective?",
+      "short": "how do you tell if you're doing well when nothing is clearly measured?",
+      "long": "When there's no clear number for whether a piece of work went well, how do you figure out if you're actually doing a good job? I'm curious what signals you lean on."
+    },
+    {
+      "documentId": "perspective|how_i_see_myself",
+      "heading": "How do you measure whether a culture is healthy?",
+      "short": "how do you tell if a team's actually in good shape?",
+      "long": "When you're joining or evaluating a group, what signals do you actually look at to tell whether the people and the way they work together are in good shape, beyond just how the numbers look?"
+    },
+    {
+      "documentId": "perspective|how_i_see_myself",
+      "heading": "What's the toughest decision you've made in the last six months?",
+      "short": "what's the hardest call you've had to make lately?",
+      "long": "Looking back over roughly the past half year, what's been the hardest call you've had to make?"
+    },
+    {
+      "documentId": "perspective|influences",
+      "heading": "What's your favorite book?",
+      "short": "top pick for reading?",
+      "long": "I'm trying to get a sense of who you are outside of work. Is there a particular novel or nonfiction title that's meant the most to you, or that you keep coming back to?"
+    },
+    {
+      "documentId": "perspective|influences",
+      "heading": "What's your favorite movie?",
+      "short": "which film do you love most",
+      "long": "Before we meet for coffee, I'd like to get a sense of your taste outside of work. If you had to pick one picture you keep coming back to, which would it be?"
+    },
+    {
+      "documentId": "perspective|influences",
+      "heading": "What shaped how you work? What are your influences?",
+      "short": "where does your approach come from? who inspired you",
+      "long": "I'm trying to get a sense of what formed your outlook over the years, the people, experiences, or ideas that pushed you toward the way you lead engineering teams today. Who or what would you point to?"
+    },
+    {
+      "documentId": "perspective|work_hours",
+      "heading": "What do you think about an 80 hour work week?",
+      "short": "yo, are crazy long days and weekends at the office worth it? your take?",
+      "long": "I've been talking to a few startups that expect people to basically live at the office, weekends included, especially around launches. Where do you land on that kind of grind?"
+    },
+    {
+      "documentId": "perspective|work_hours",
+      "heading": "Do you believe in working long hours? Work hard or work smart?",
+      "short": "overtime or efficiency, which does william favor?",
+      "long": "When it comes to pulling extra time versus just getting more done in less time, where does William land on that?"
+    },
+    {
+      "documentId": "perspective|work_hours",
+      "heading": "How do you think about sustainable pace and overwork?",
+      "short": "how do you deal with burnout and crazy hours?",
+      "long": "I'm curious how you think about keeping a reasonable workload over the long haul without burning out or running yourself into the ground, especially as a leader on a demanding team?"
+    },
+    {
+      "documentId": "stories|apple_offer_and_google",
+      "heading": "How did you end up at Google? Was that the plan?",
+      "short": "was joining that big tech company always the aim?",
+      "long": "I'm curious how you got to the big tech company you work for now. Was that something you were steering toward all along, or did it just happen that way?"
+    },
+    {
+      "documentId": "stories|apple_offer_and_google",
+      "heading": "What happened after the offer was pulled?",
+      "short": "what did william do after they rescinded the job?",
+      "long": "I'd heard the company later reversed its decision to hire William Brendel. What did he end up doing after that?"
+    },
+    {
+      "documentId": "stories|apple_offer_and_google",
+      "heading": "Do you regret not getting the Apple job?",
+      "short": "any second thoughts about missing out on that big tech role?",
+      "long": "Looking back, do you ever wish you'd landed that role at the big hardware company you didn't end up with, or are you pretty happy with how things turned out?"
+    },
+    {
+      "documentId": "stories|heali_early_team",
+      "heading": "Tell me about an early team you built. What was it like with under 10 people?",
+      "short": "what was your first little crew like, how many were in it?",
+      "long": "I'm curious about the first group you pulled together when you were just getting started, maybe fewer than ten folks. What was that experience like day to day?"
+    },
+    {
+      "documentId": "stories|heali_early_team",
+      "heading": "What did your early team at Heali accomplish?",
+      "short": "what did the first crew there actually pull off?",
+      "long": "I'm reading through your background and I'm curious about the original group of people you worked with at that company. What were their biggest wins or results back then?"
+    },
+    {
+      "documentId": "stories|heali_early_team",
+      "heading": "What values does your team operate on?",
+      "short": "what guides how your group works?",
+      "long": "I'm curious what principles shape the way your engineering group makes decisions and works together. Is there a set of beliefs you all hold yourselves to day to day?"
+    },
+    {
+      "documentId": "stories|heali_letting_someone_go",
+      "heading": "Tell me about a time you had to manage a layoff or let someone go",
+      "short": "ever had to cut staff? how'd that go",
+      "long": "Can you walk me through a situation where you had to tell someone their role was ending, and how you handled both that conversation and the team afterward?"
+    },
+    {
+      "documentId": "stories|heali_letting_someone_go",
+      "heading": "What did you change afterwards?",
+      "short": "what did you do differently after that?",
+      "long": "When something went wrong on one of your projects, what did you end up doing differently going forward?"
+    },
+    {
+      "documentId": "stories|heali_nutrition_engine",
+      "heading": "What's a project you're proud of? What's your favorite thing you built?",
+      "short": "what have you shipped that you're happiest with?",
+      "long": "I'm curious which piece of work you look back on most fondly, the one you'd point to as the best thing you've put together over your career?"
+    },
+    {
+      "documentId": "stories|heali_nutrition_engine",
+      "heading": "Why was the Heali nutrition engine hard to build?",
+      "short": "what made that health project so tough to pull off?",
+      "long": "I'm curious what the biggest technical headaches were on that health product you worked on. Why was it so tricky to get working?"
+    },
+    {
+      "documentId": "stories|heali_nutrition_engine",
+      "heading": "Tell me about solving a complex problem with very limited data or resources.",
+      "short": "ever crack something hard when you barely had anything to work with?",
+      "long": "Can you walk me through a time you had to get a tough project working when the team started with very little: only a handful of examples, a tight budget, and not much compute to throw at it?"
+    },
+    {
+      "documentId": "stories|heali_nutrition_engine",
+      "heading": "What came of the Heali nutrition engine?",
+      "short": "whatever happened to that diet tool?",
+      "long": "I came across a mention of a food-related project you worked on at one point. How did that one end up turning out?"
+    },
+    {
+      "documentId": "stories|heali_overbuilt_before_validating",
+      "heading": "Tell me about a time you failed. What's your biggest mistake?",
+      "short": "worst call you ever got wrong? what happened",
+      "long": "I'm curious how you've handled it when something you led went badly wrong. Could you walk me through the one you learned the most from, and what you'd do differently now?"
+    },
+    {
+      "documentId": "stories|heali_overbuilt_before_validating",
+      "heading": "What did you learn from failing? What did you change?",
+      "short": "biggest screw ups? what'd you do differently after",
+      "long": "I'm curious about a time things really went wrong on your watch, whether a project or a call you made. What did you take away from it, and how did you adjust the way you work afterward?"
+    },
+    {
+      "documentId": "stories|how_i_became_a_pm",
+      "heading": "How did you move from engineering into product?",
+      "short": "how'd u switch from coding to the pm side?",
+      "long": "I'm curious how you ended up leaving hands-on technical building and taking on the job of deciding what gets made. What did that transition look like for you?"
+    },
+    {
+      "documentId": "stories|how_i_became_a_pm",
+      "heading": "Did you try to go back to engineering afterwards?",
+      "short": "ever get back to the technical side?",
+      "long": "Once you moved away from the hands-on technical work, did you ever make a real push to get back into it?"
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "How did you get into AI? What made you choose this field?",
+      "short": "how'd you end up doing machine learning anyway",
+      "long": "I'm curious what first drew you to this kind of work and how you ended up doing it in the first place. Was there a moment or a path that led you there?"
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "Is it true you were rejected from AI before you ended up in it?",
+      "short": "were you turned down for ml roles before you made it in?",
+      "long": "I came across something suggesting you were turned down for machine learning work early on before you eventually got into the field. Is that accurate? I'm curious what that stretch looked like."
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "What did you actually want to do instead?",
+      "short": "what would you have been doing if not this?",
+      "long": "I'm curious, setting the engineering and machine-learning career aside, what other direction were you really drawn to pursuing?"
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "Why did you stay at Oregon State after the exchange year?",
+      "short": "why'd you keep going to that school once the year abroad was done?",
+      "long": "I'm curious what made you decide to remain at the university once your year abroad was over, instead of moving on to something else?"
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "Is it true you never meant to do a PhD?",
+      "short": "so did you ever plan on getting a doctorate or nah?",
+      "long": "I was reading through your background and didn't see a doctorate anywhere. Was that ever something you planned to do, or did it never really come up for you?"
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "What did your family make of you staying in the US?",
+      "short": "how did his parents and relatives react to him settling in america?",
+      "long": "I'm curious how william's parents and the rest of his relatives back home reacted when he decided to make America his long-term home."
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "Was AI an obvious career choice at the time?",
+      "short": "back then, was going into ml a no-brainer or a gamble?",
+      "long": "When you were starting out, did most people around you see working on machine learning as the natural move, or was it still a fringe bet that people thought was risky?"
+    },
+    {
+      "documentId": "stories|how_i_ended_up_in_ai",
+      "heading": "What do you tell students going into this field now?",
+      "short": "advice for someone starting out in ml or eng?",
+      "long": "I'm a recruiter, and I keep talking to people who are just getting into machine learning and engineering these days. If you were in their shoes, what would you actually say to them?"
+    },
+    {
+      "documentId": "stories|iscribe_azure_or_aws",
+      "heading": "What's the hardest technical decision you've made? What's the hardest technical call you've had to make?",
+      "short": "toughest engineering choice you ever had to make?",
+      "long": "I'm putting together notes for a panel, and I'm curious: was there a point in your engineering work where you had to pick one path over another, and the stakes felt really high? What was that like, and how did you land on it?"
+    },
+    {
+      "documentId": "stories|iscribe_outage_night",
+      "heading": "Tell me about a critical decision you made under severe time pressure",
+      "short": "ever had to make a big call fast? what happened",
+      "long": "I'm curious about a moment when you had to pick a path with very little runway before the deadline and a lot riding on it. How did you approach that, and what did you end up doing?"
+    },
+    {
+      "documentId": "stories|iscribe_outage_night",
+      "heading": "What did you do in the first hour?",
+      "short": "what was your first move right at the start?",
+      "long": "When you first walked into a new role or a tricky situation, what were the very first things you actually did?"
+    },
+    {
+      "documentId": "stories|iscribe_tech_debt_tradeoff",
+      "heading": "Tell me about a time you had to make a hard tradeoff",
+      "short": "ever had to pick between two bad options at work? what did you do",
+      "long": "I'm curious how you've handled situations where two things you cared about pulled in opposite directions and you couldn't have both. What did you end up choosing, and how did you think it through?"
+    },
+    {
+      "documentId": "stories|iscribe_tech_debt_tradeoff",
+      "heading": "How do you prioritize technical debt against shipping features?",
+      "short": "how do you decide between fixing old messy code and building new stuff?",
+      "long": "When your team is under pressure to get new things out the door, how do you decide how much time goes to cleaning up the messy parts of the system versus putting out new functionality?"
+    },
+    {
+      "documentId": "stories|iscribe_tech_debt_tradeoff",
+      "heading": "How do you balance long-term strategic goals with short-term fire-fighting?",
+      "short": "how do u keep the daily emergencies from eating the whole plan?",
+      "long": "When most of your week goes to whatever broke today, how do you still make time to think about where the team needs to be a year or two from now?"
+    },
+    {
+      "documentId": "stories|iscribe_tech_debt_tradeoff",
+      "heading": "Why did prioritizing re-architecture work out?",
+      "short": "why'd the big rebuild pay off?",
+      "long": "I'm curious about the call to put restructuring the codebase ahead of shipping new features. What made that choice pay off in the end?"
+    },
+    {
+      "documentId": "stories|iscribe_turnaround",
+      "heading": "What's an achievement you're proud of?",
+      "short": "biggest win you've had so far?",
+      "long": "I'm curious, out of everything you've worked on over your career, what's one thing you feel really good about having pulled off?"
+    },
+    {
+      "documentId": "stories|iscribe_turnaround",
+      "heading": "How did your work at iScribeHealth land? What did people say?",
+      "short": "how'd you end up at that health company, and what'd others think of it",
+      "long": "I'm curious how you came to be hired by that healthcare company you were at, and how others reacted to the move."
+    },
+    {
+      "documentId": "stories|iscribe_turnaround",
+      "heading": "Why are you proud of the iScribeHealth turnaround?",
+      "short": "why do u feel good about that health co rescue?",
+      "long": "When you look back at the time you pulled that health company out of trouble, what part of it do you feel best about, and why?"
+    },
+    {
+      "documentId": "stories|kelley_building_and_jensen_huang",
+      "heading": "What's your best story from grad school?",
+      "short": "most memorable thing from your advanced studies?",
+      "long": "Hey, I've been reading about your background and I'm curious. Is there one experience from your years studying after college that you still like to tell people about?"
+    },
+    {
+      "documentId": "stories|kelley_building_and_jensen_huang",
+      "heading": "Did you ever meet Jensen Huang?",
+      "short": "been in a room with jensen huang?",
+      "long": "I'm curious whether your career ever put you in the same room as Jensen Huang, even briefly?"
+    },
+    {
+      "documentId": "stories|leaving_big_tech_for_heali",
+      "heading": "Why did you leave big tech? What made you go found a company?",
+      "short": "why'd you walk away from your old job and start your own thing",
+      "long": "I'm curious what pushed you to walk away from a large engineering organization and build something on your own. Was there a specific moment that tipped you over, or was it more of a slow build?"
+    },
+    {
+      "documentId": "stories|leaving_big_tech_for_heali",
+      "heading": "So the objection was about measurement as much as ethics?",
+      "short": "was the pushback more about the metrics or the morals too?",
+      "long": "When you raised concerns back then, was it as much about how the results were being scored as it was about whether the approach was right?"
+    },
+    {
+      "documentId": "stories|leaving_big_tech_for_heali",
+      "heading": "Was it hard to walk away from that kind of scale?",
+      "short": "was leaving the big setup tough?",
+      "long": "I'm curious whether it was emotionally hard to step away from working at such a large size, with so many people and systems depending on you."
+    },
+    {
+      "documentId": "stories|leaving_big_tech_for_heali",
+      "heading": "What did you take from big tech into founding?",
+      "short": "what carried over from corporate tech jobs when you started your own company?",
+      "long": "I'm curious how your years working at large tech companies shaped the decision to start your own company. What did you bring with you when you made that jump?"
+    },
+    {
+      "documentId": "stories|onboarding_my_own_director",
+      "heading": "Tell me about onboarding a senior or executive hire",
+      "short": "how do you get a new leader up to speed?",
+      "long": "I'm curious how you approach bringing an experienced leader into a team. What do you focus on in those first few months, and how do you help them become productive quickly? Anything you'd share from your own experience would be great."
+    },
+    {
+      "documentId": "stories|onboarding_my_own_director",
+      "heading": "What does onboarding someone more senior than you actually involve?",
+      "short": "how do you get a new boss who outranks you up to speed, what does that look like",
+      "long": "I'm curious how you'd handle it if you were bringing in a leader who ranks above your own level in the org. What does getting them settled in really look like, day to day?"
+    },
+    {
+      "documentId": "stories|snap_beauty_score_filter",
+      "heading": "Tell me about a time you disagreed with someone",
+      "short": "ever butt heads w/ a coworker? what happened",
+      "long": "I'm curious whether you've ever butted heads with a teammate or manager over a technical call, and how that played out and what you did about it."
+    },
+    {
+      "documentId": "stories|snap_beauty_score_filter",
+      "heading": "Why did you object to that? What worried you?",
+      "short": "why'd you push back on it? what was the risk you saw?",
+      "long": "When you pushed back on that plan at the time, what was driving your hesitation? I'm curious which risks you were seeing that others weren't."
+    },
+    {
+      "documentId": "stories|snap_beauty_score_filter",
+      "heading": "How do you handle disagreement with your team?",
+      "short": "what do you do when your people push back on you?",
+      "long": "I'm curious how you deal with it when the people you work with don't agree with a decision you've made. Do you hold your ground, or do you change course? I'd love to hear how you approach that in practice."
+    },
+    {
+      "documentId": "stories|snap_beauty_score_filter",
+      "heading": "How did the disagreement resolve?",
+      "short": "how'd the clash end up?",
+      "long": "When William got pushback from his team on that call, how did things shake out? Did they eventually agree, or did somebody have to back down?"
+    },
+    {
+      "documentId": "stories|snap_beauty_score_filter",
+      "heading": "How do you handle ethical concerns about a product?",
+      "short": "what do you do when something you ship might hurt people?",
+      "long": "I'm curious how you deal with it when you start to worry that something your team is building could cause real problems for the people using it. Do you have a process for that, or does it usually come down to judgment in the moment?"
+    },
+    {
+      "documentId": "stories|told_id_never_make_it",
+      "heading": "What's the biggest obstacle you've had to get past?",
+      "short": "hardest thing you've ever had to push through?",
+      "long": "I'm curious, what would you say has been the hardest hurdle in your career so far, and how did you work through it?"
+    },
+    {
+      "documentId": "stories|told_id_never_make_it",
+      "heading": "How did you actually get to the US?",
+      "short": "how'd you relocate from overseas",
+      "long": "I'm curious about your background. What was the path that eventually brought you to live and work in America?"
+    },
+    {
+      "documentId": "stories|youtube_shipping_past_politics",
+      "heading": "Tell me about a time you faced organizational politics",
+      "short": "ever dealt with turf wars or backstabbing at work? what happened",
+      "long": "I'm curious how you've handled it when colleagues were pushing their own agendas and the power dynamics around a project got messy. Could you walk me through a specific situation like that?"
+    },
+    {
+      "documentId": "stories|youtube_shipping_past_politics",
+      "heading": "How have you made a controversial or challenging decision?",
+      "short": "tough call you had to back that people pushed against? what was it",
+      "long": "I'm curious about a time you had to take a hard stance where a lot of people on your team or in the industry disagreed with you. Could you walk me through what that situation was and how you dealt with the pushback?"
+    },
+    {
+      "documentId": "stories|youtube_shipping_past_politics",
+      "heading": "Tell me about disagreeing with your manager or senior leadership",
+      "short": "ever push back on your boss? how'd that go",
+      "long": "I'm curious whether you've ever been in a spot where you strongly thought a call from the people above you was wrong, and how you handled raising that with them."
+    },
+    {
+      "documentId": "stories|youtube_shipping_past_politics",
+      "heading": "What did you learn about pushing an idea through?",
+      "short": "lessons on getting a new proposal actually approved?",
+      "long": "When you believed in a new initiative but others kept resisting it, what did you take away from getting it actually adopted?"
+    },
+    {
+      "documentId": "stories|youtube_shipping_past_politics",
+      "heading": "What would you do differently? What do you regret?",
+      "short": "any big mistakes looking back?",
+      "long": "When you look back on your career, is there anything you'd have handled another way, or a decision that still bugs you?"
+    }
+  ]
+}

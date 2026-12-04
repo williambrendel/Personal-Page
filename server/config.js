@@ -2,6 +2,9 @@ import dotenv from "dotenv";
 import path from "node:path";
 import { VEC_DTYPE } from "@williambrendel/llms/src/VectorStore/Document/constants.js";
 import { HAIKU55_CONFIG, SONNET55_CONFIG } from "@williambrendel/llms/src/claude/config.js";
+// A leaf module: no imports of its own, so it cannot pull in anything under
+// src/xenova before XENOVA_CACHE_DIR is assigned below. See the note above.
+import { ABSOLUTE_FLOOR } from "@williambrendel/llms/src/VectorStore/constants.js";
 
 // ESM hoists every import above the module body, so this runs AFTER the
 // imports above — unlike the require() it replaced, which ran before them.
@@ -159,6 +162,35 @@ const SONNET55 = Object.freeze({
   // 3, against the preset's 5. Ingest is batched and re-runnable.
   maxRetries: 3,
 });
+
+/**
+ * The retrieval floor. The default is the production value and the only
+ * one that ships; RETRIEVAL_FLOOR overrides it for measurement.
+ *
+ * The override exists because the floor's own documentation (see RETRIEVAL
+ * below) was settled with `npm run coverage` — the real engine, counting
+ * grounded answers — and coverage.js's header warns that approximating
+ * retrieval to stay free is what made an earlier version of it wrong. So
+ * sweeping the floor has to go through the real engine, and that needs a
+ * knob rather than an edit to this line.
+ *
+ * Validated rather than trusted. A value below ABSOLUTE_FLOOR is a no-op,
+ * because the library prunes there first; at or above 1 nothing is ever
+ * retrieved. Both silently measure something other than what was asked
+ * for, so they throw. `Number("")` is 0 and `Number("x")` is NaN, and a
+ * `||` default would swallow both.
+ */
+const DEFAULT_RETRIEVAL_FLOOR = 0.68;
+const retrievalFloor = () => {
+  const raw = process.env.RETRIEVAL_FLOOR;
+  if (raw === undefined || raw.trim() === "") return DEFAULT_RETRIEVAL_FLOOR;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < ABSOLUTE_FLOOR || n >= 1) {
+    throw new Error(
+      `RETRIEVAL_FLOOR must be a number in [${ABSOLUTE_FLOOR}, 1) — got ${JSON.stringify(raw)}`);
+  }
+  return n;
+};
 
 export default Object.freeze({
   ROOT,
@@ -484,8 +516,51 @@ export default Object.freeze({
    *
    * Lower floors return more rows, so context cost per query rises. At this
    * corpus size that is fractions of a cent and worth it.
+   *
+   * ── 2026-12-03: 0.70 -> 0.68 ──────────────────────────────────────────
+   *
+   * Re-run through the same instrument (`npm run coverage`, real engine,
+   * grounded answers out of 50) plus a retrieval-recall sweep over 346
+   * visitor-phrased questions with known answering documents
+   * (`npm run measure-floor`), and a new off-domain guard
+   * (`npm run check-offdomain`):
+   *
+   *   floor   answered/50   thin   declined   recall   mean rows
+   *   0.70        37          10       3       60.7%      7.4
+   *   0.68        41           6       3       70.2%      9.3   <- chosen
+   *   0.65         -           -       -       78.0%     11.1
+   *   0.60        46           3       1       80.1%     11.9
+   *
+   * Note 0.70 measures 37 here against the 40 recorded above; the corpus
+   * has changed since, so the comparison that counts is within this run.
+   *
+   * 0.60 answers five more, and it is tempting. It is not taken because of
+   * what `npm run golden` shows about the questions that must NOT retrieve:
+   *
+   *   floor   "capital of France" rows   "what is 2 + 2?" rows
+   *   0.68              0                          0
+   *   0.65              0                          2
+   *   0.62              4                          5
+   *   0.60              6                          7
+   *
+   * At 0.68 off-domain retrieval is unchanged — nothing comes back, as
+   * before. At 0.60 six irrelevant sections reach the answer prompt for a
+   * question about France.
+   *
+   * The visible behaviour at 0.60 is still correct: check-offdomain shows
+   * all nine off-domain questions declining or citing under an explicit
+   * disclaimer, and that holds even at ABSOLUTE_FLOOR (0.30), where
+   * nothing is pruned at all. Which is itself worth recording — the
+   * ANSWER PROMPT is what keeps off-domain questions honest here, not this
+   * floor. The reason to stop at 0.68 is margin, not an observed failure:
+   * at 0.60 the decline depends entirely on the model's judgement with six
+   * off-topic sections in front of it, and that is a worse place to be one
+   * prompt edit from.
+   *
+   * Changing this value shifts every recorded row in the golden set, so
+   * `npm run golden -- --write` is required after it, and the diff read.
    */
-  RETRIEVAL: Object.freeze({ floor: 0.70 }),
+  RETRIEVAL: Object.freeze({ floor: retrievalFloor() }),
 
   /** Greeting shown when the analyzer sees a bare greeting and nothing else. */
   GREETING: "Hi — I'm William. Ask me about my work, my background, or how I think about building things.",
