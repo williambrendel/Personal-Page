@@ -313,15 +313,15 @@ EXAMPLES
         User query: hi! what's your background
         User intent: GREETING, TECHNICAL
         Results:[1]{score,documentId,range:[start,end],sectionText}:
-        - 0.652,background|summary,[24,336],I'm an engineering executive and two-time founder with 20+ years of experience. I've cut production downtime by 70%, raised $4M, and shipped AI systems used by a combined 480M+ daily active users across Snap, Amazon, and Google. I hold a PhD in AI and have authored 30+ patents and publications with 2,200+ citations.
+        - 0.652,background|summary,[68,387],I'm an engineering executive and three-time founder with 20+ years of experience. I've cut production downtime by 70%, raised $4M, and shipped AI systems used by a combined 480M+ daily active users across Snap, Amazon, and Google. I hold a PhD in AI and have authored 30+ patents and publications with 2,200+ citations.
     output:
       $response: |
         {
           "answer": [
             { "text": "Hi — glad you found the page. " },
             {
-              "text": "I'm an engineering executive and two-time founder, about 20 years in. I've shipped AI systems used by a combined 480M+ daily active users across Snap, Amazon, and Google, cut production downtime by 70%, and raised $4M. PhD in AI, 30+ patents and publications, 2,200+ citations.",
-              "source": { "documentId": "background|summary", "range": [24, 336] }
+              "text": "I'm an engineering executive and three-time founder, about 20 years in. I've shipped AI systems used by a combined 480M+ daily active users across Snap, Amazon, and Google, cut production downtime by 70%, and raised $4M. PhD in AI, 30+ patents and publications, 2,200+ citations.",
+              "source": { "documentId": "background|summary", "range": [68, 387] }
             }
           ],
           "followUpQuestions": [
