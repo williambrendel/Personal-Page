@@ -1,6 +1,6 @@
 import { content, displayTextContent } from "./content.js?v=36d10bfe";
 import { fastRead, plainRead, fastReadOn, rememberFastRead } from "./bionic.js?v=f2b591e7";
-import { createThinkingNode } from "./createThinkingNode.js?v=97a7db07";
+import { createThinkingNode } from "./createThinkingNode.js?v=d14038a8";
 import { ask } from "./api.js?v=59a261c4";
 
 // --------------------------------------------------------------------------

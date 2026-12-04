@@ -1,7 +1,7 @@
-import "./chat-input-form.js?v=6d7c4c89";
-import "./starter-chips.js?v=660930b4";
+import "./chat-input-form.js?v=9d08bd2a";
+import "./starter-chips.js?v=2213dd2f";
 import "./quick-links.js?v=5a889ae6";
-import "./more.js?v=89cf334d";
+import "./more.js?v=86e0f45b";
 import "./file-drop.js?v=4f9c4b2d";
 
 // ?viewport prints what the viewport units actually resolve to on the

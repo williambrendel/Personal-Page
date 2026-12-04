@@ -19,10 +19,25 @@
  * gap between word changes, which is three seconds long and feels longer.
  * Will: "I like to have a spinner, fun one that reflects the product."
  *
- * So it is not a spinner. It is three chips filling left to right, which is
- * what the backend is actually doing while you wait — pulling sections out
- * of the corpus. A rounded square because that is already this page's
- * shape: the fast-read toggle wears one when it is on.
+ * WHERE THE MARK LIVES NOW, AND WHY NOT HERE.
+ *
+ * The mark is `.ui-thinking` from @williambrendel/ui, vendored unbuilt into
+ * css/vendor/ui/thinking.css by `npm --prefix server run vendor:thinking`.
+ * It is not written in this file, and it must not be: it was written here
+ * first, Pagebeat copied it, and within a day the two had already drifted —
+ * one hid the mark under reduced motion while the other held it still. A
+ * difference nobody chose, found by hand. One source now, and `npm test`
+ * refuses a vendored copy that differs from the installed package, so the
+ * next drift stops a ship instead of reaching a visitor.
+ *
+ * Read the vendored file for the geometry — the hexagram, the three
+ * diameters, why 0.433/0.25 and not rounder numbers, and why none of the
+ * three dots has its sizing inverted. It is all commented there, at the one
+ * place that can be true.
+ *
+ * What stays below is only what belongs to THIS page: the row the mark sits
+ * in, and the two things the library deliberately leaves to the host — its
+ * colour and the space after it.
  */
 
 .thinking-loader {
@@ -32,6 +47,31 @@
   /* No gap. The separator carries its own spaces — " · " — because that is
      what was asked for and because a flex gap plus spaces would double it. */
   gap: 0;
+}
+
+/* The two host decisions, and both are hooks the library left open.
+ *
+ * Specificity on purpose: the vendored rule is a bare `.ui-thinking`, so a
+ * bare `.ui-thinking` here would win only by import order. Nesting it under
+ * the row makes it win regardless of how the imports are later arranged. */
+.thinking-loader .ui-thinking {
+  /* The page's own accent, the one the focus rings and the links inside an
+     answer already use — not the text colour, and not the terracotta the
+     reference animations happen to be drawn in. That colour belongs to
+     Anthropic and this page is about Will.
+     
+     `color`, not a background on the dots: the library draws them in
+     currentColor precisely so a host can set one property and be done. Its
+     own default is var(--ui-accent), a token this page does not define.
+     
+     Full strength, too. The chips this replaces sat at 0.22 because they
+     were a background pulse and had no business competing with the words.
+     A figure that moves is read rather than sensed, and at 3.5px a 55%
+     wash of #111 on #E3E5E6 just reads grey. */
+  color: var(--blue);
+  /* Its own margin rather than a gap on .thinking-loader, which is 0 on
+     purpose — the separator carries its own spaces. */
+  margin-right: 11px;
 }
 
 /* The seconds, first in the row.
@@ -53,166 +93,4 @@
 
 .thinking-label {
   color: rgb(from var(--color) r g b / 0.7);
-}
-
-/*
- * The mark: three dots turning a triangle over through its own centre.
- *
- * It was three chips filling left to right, and the honest description of
- * that is that nothing moved — only their opacity did. Will, holding it
- * next to a demo where the dots travel: "there is a massive difference".
- *
- * WHAT THE PATHS ARE, because five earlier versions got this wrong.
- *
- * Six points, evenly spaced on a circle. They are the two triangles of a
- * hexagram: point-up {top, bottom-left, bottom-right} and point-down
- * {bottom, top-left, top-right}. Each dot owns one DIAMETER and swings
- * from one end of it to the other:
- *
- *     A   top          <->  bottom         (vertical)
- *     B   bottom-right <->  top-left       (diagonal)
- *     C   bottom-left  <->  top-right      (diagonal)
- *
- * All three lines pass through the centre, so at mid-swing the dots
- * converge on the middle and the triangle collapses before opening back
- * out the other way up. That convergence is the whole character of it.
- *
- * The version this replaces held x constant on the two base dots — they
- * slid straight up and down in their own columns, never crossing the
- * middle. That reads as a shape being squashed, not turned over, and it is
- * the difference Will kept pointing at.
- *
- * 0.866 and 0.5 are cos/sin of 30 degrees, not taste: they are what puts
- * all six points on one circle. Round them and the dots stop being a
- * hexagram and the diagonals stop being diameters.
- *
- * Every offset is a multiple of --thinking-r, so resizing the mark is one
- * number and cannot change the path.
- *
- * Round, not square. A triangle of rounded squares reads as three objects;
- * a triangle of dots reads as one thing moving.
- *
- * Still aria-hidden: the label beside it already says "Thinking…" out
- * loud, and a screen reader gains nothing from a decorative flip.
- */
-.thinking-spinner {
-  /* The circumradius — the only number to change to resize the mark.
-     Hold the dots at roughly half of it or less: at 5.5px against a 4px
-     dot they overlap into a clump and the figure stops being legible,
-     which is the proportion the reference gets right and the first pass
-     here did not. */
-  --thinking-r: 7.5px;
-  --thinking-x: calc(var(--thinking-r) * 0.866);
-  --thinking-y: calc(var(--thinking-r) * 0.5);
-  /* The size at each end of the swing. A dot is smallest at the corner it
-     leaves and largest at the one it arrives at, so travelling the
-     diameter also carries it from one size to the other and the figure
-     breathes as it turns over. Both ends are corners, so over a full
-     cycle each dot grows and shrinks once. All three run the same way
-     round: the lag below is what keeps them from matching.
-
-     Scale rather than width/height: it is a compositor transform that
-     rides along in the same declaration as the translate, so it costs
-     nothing extra and never triggers layout. Animating width would
-     reflow the line on every frame. */
-  --thinking-small: 0.75;
-  --thinking-large: 1.25;
-
-  /* The wave, and it does more work than it looks. At 0 all three cross
-     the centre together, the figure collapses to a point, and because
-     they also share their sizing they would be the same size at every
-     instant. At 0.2s they sit at phase offsets of 0, 14% and 28%, which
-     puts them at about 0.79, 0.88 and 1.08 of the base size right now and
-     different again a frame later.
-
-     That is why none of the three is inverted. An earlier pass flipped
-     one dot's sizing to break the uniformity; the lag already does it,
-     and two mechanisms aimed at the same thing is one too many. */
-  --thinking-lag: 0.2s;
-
-  position: relative;
-  display: inline-block;
-  width: calc(var(--thinking-r) * 2);
-  height: calc(var(--thinking-r) * 2);
-  /* Its own margin rather than a gap on .thinking-loader, which is 0 on
-     purpose — the separator carries its own spaces. */
-  margin-right: 11px;
-  /* .thinking-loader is a flex row, so this box is blockified: its computed
-     display is `block` whatever is written above, and vertical-align is
-     inert. `align-items: baseline` would pin the box's BOTTOM edge to the
-     text baseline, which happens to centre an 11px mark at this font size
-     and stops being true the moment --thinking-r changes. Since that is
-     advertised as the one safe knob, centre it explicitly. */
-  align-self: center;
-}
-
-.thinking-spinner i {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 3.5px;
-  height: 3.5px;
-  margin: -1.75px 0 0 -1.75px;
-  border-radius: 50%;
-  /* The page's own accent, the one the focus rings and the links inside an
-     answer already use — not the text colour, and not the terracotta the
-     reference animations happen to be drawn in. That colour belongs to
-     Anthropic and this page is about Will.
-
-     Full strength, too. The chips this replaces sat at 0.22 because they
-     were a background pulse and had no business competing with the words.
-     A figure that moves is read rather than sensed, and at 3.5px a 55%
-     wash of #111 on #E3E5E6 just reads grey. */
-  background: var(--blue);
-  /* No name in the shorthand on purpose — it would reset the one each dot
-     sets below. */
-  animation: 1.45s cubic-bezier(0.37, 0, 0.63, 1) infinite;
-}
-
-.thinking-spinner i:nth-child(1) { animation-name: thinking-swing-vertical; }
-
-.thinking-spinner i:nth-child(2) {
-  animation-name: thinking-swing-back;
-  /* NEGATIVE, and that is the trick. A positive delay leaves the dot
-     untransformed until it fires — parked dead centre, on top of its
-     neighbour, for the first frames of every question — then it jumps to
-     its corner. A negative one starts it already that far into the cycle,
-     so it is on its path from the first paint. */
-  animation-delay: calc(var(--thinking-lag) * -1);
-}
-
-.thinking-spinner i:nth-child(3) {
-  animation-name: thinking-swing-forward;
-  animation-delay: calc(var(--thinking-lag) * -2);
-}
-
-/* A: top <-> bottom. The only path with no horizontal component. */
-@keyframes thinking-swing-vertical {
-  0%, 100% { transform: translate(0, calc(var(--thinking-r) * -1)) scale(var(--thinking-small)); }
-  50%      { transform: translate(0, var(--thinking-r)) scale(var(--thinking-large)); }
-}
-
-/* B: bottom-right <-> top-left. Both coordinates invert, so it runs
-   through the centre rather than alongside it.
-   
-   Same sizing as A and C — see --thinking-lag on why none of them is
-   inverted. */
-@keyframes thinking-swing-back {
-  0%, 100% { transform: translate(var(--thinking-x), var(--thinking-y)) scale(var(--thinking-small)); }
-  50%      { transform: translate(calc(var(--thinking-x) * -1), calc(var(--thinking-y) * -1)) scale(var(--thinking-large)); }
-}
-
-/* C: bottom-left <-> top-right. The mirror of B. */
-@keyframes thinking-swing-forward {
-  0%, 100% { transform: translate(calc(var(--thinking-x) * -1), var(--thinking-y)) scale(var(--thinking-small)); }
-  50%      { transform: translate(var(--thinking-x), calc(var(--thinking-y) * -1)) scale(var(--thinking-large)); }
-}
-
-/*
- * Nothing moves for anyone who asked for that, and nothing is lost either:
- * the words and the seconds carry the state on their own, which is why they
- * were built to. A static mark would only be decoration.
- */
-@media (prefers-reduced-motion: reduce) {
-  .thinking-spinner { display: none; }
 }

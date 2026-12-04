@@ -95,15 +95,20 @@ export const createThinkingNode = (text) => {
   // Both the number and the separator are empty until there is a number to
   // show, so the row does not start with a bare dot hanging off its left.
   /* The mark goes first, and it is the only part of this row that moves on
-     its own. Three chips filling left to right: what the backend is doing
-     while you wait is a lookup across the corpus, so the mark is three
-     sections lighting up rather than a wheel going round.
+     its own: three dots turning a triangle over through its own centre.
+     
+     `ui-thinking` is the stack library's class, not this page's. The
+     stylesheet comes from @williambrendel/ui, vendored into
+     css/vendor/ui/thinking.css, so the markup has to be the shape that
+     stylesheet selects: exactly three <i> children, in order, because each
+     one is picked out by :nth-child and given its own diameter to swing
+     along. Add a fourth and it sits dead centre, unanimated.
      
      aria-hidden because the label beside it already announces "Thinking…";
-     a screen reader gains nothing from a decorative pulse, and the CSS
-     removes it entirely for anyone who asked for less motion. */
+     a screen reader gains nothing from a decorative flip, and under reduced
+     motion the mark holds still rather than disappearing. */
   const spinner = host.appendChild(document.createElement("span"));
-  spinner.className = "thinking-spinner";
+  spinner.className = "ui-thinking";
   spinner.setAttribute("aria-hidden", "true");
   for (let i = 0; i < 3; i++) spinner.appendChild(document.createElement("i"));
 

@@ -1,0 +1,53 @@
+/* GENERATED from @williambrendel/ui 0.16.0 src/css/components/thinking.css. Don't edit. */
+/* ── Thinking: three dots turning a triangle over through its centre ──────── */
+/* Three <i> children, so it cannot be done with ::before/::after. Colour is
+   `color` (the dots are currentColor, defaulting to the accent); size, speed
+   and the rest are component hooks, so a subtree can set them.
+   Each dot owns one diameter of a hexagram — the vertical, and the two
+   diagonals — so all three cross the middle and the triangle turns over
+   rather than sliding. Offsets are multiples of the size (0.5 to a point,
+   0.433/0.25 to a corner: cos/sin of 30 degrees, halved), which is what puts
+   all six points on one circle. The lag is what keeps the dots from matching:
+   at 0.2s on a 1.45s turn they sit at phase offsets of 0, 14% and 28%, so
+   they read three different sizes at any instant without any being inverted. */
+.ui-thinking {
+  display: inline-block; position: relative; vertical-align: middle;
+  width: var(--ui-thinking-size, 15px); height: var(--ui-thinking-size, 15px); color: var(--ui-accent);
+  /* In a flex row the box is blockified and vertical-align is inert; baseline
+     would hang it off the text's feet, so centre it explicitly. */
+  align-self: center;
+}
+.ui-thinking.ui-large { --ui-thinking-size: 28px; --ui-thinking-dot: 6.5px; }
+.ui-thinking > i {
+  position: absolute; top: 50%; left: 50%;
+  width: var(--ui-thinking-dot, 3.5px); height: var(--ui-thinking-dot, 3.5px);
+  margin: calc(var(--ui-thinking-dot, 3.5px) / -2) 0 0 calc(var(--ui-thinking-dot, 3.5px) / -2);
+  border-radius: 50%; background: currentColor;
+  /* No name in the shorthand: each dot names its own below. */
+  animation: var(--ui-thinking-time, 1.45s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+/* Negative, so a dot is on its path at the first paint. A positive delay leaves
+   it untransformed — parked dead centre on its neighbour — and then jumps it. */
+.ui-thinking > i:nth-child(1) { animation-name: ui-thinking-a; }
+.ui-thinking > i:nth-child(2) { animation-name: ui-thinking-b; animation-delay: calc(var(--ui-thinking-lag, 0.2s) * -1); }
+.ui-thinking > i:nth-child(3) { animation-name: ui-thinking-c; animation-delay: calc(var(--ui-thinking-lag, 0.2s) * -2); }
+@keyframes ui-thinking-a {
+  0%, 100% { transform: translate(0, calc(var(--ui-thinking-size, 15px) * -0.5)) scale(var(--ui-thinking-min, 0.75)); }
+  50% { transform: translate(0, calc(var(--ui-thinking-size, 15px) * 0.5)) scale(var(--ui-thinking-max, 1.25)); }
+}
+@keyframes ui-thinking-b {
+  0%, 100% { transform: translate(calc(var(--ui-thinking-size, 15px) * 0.433), calc(var(--ui-thinking-size, 15px) * 0.25)) scale(var(--ui-thinking-min, 0.75)); }
+  50% { transform: translate(calc(var(--ui-thinking-size, 15px) * -0.433), calc(var(--ui-thinking-size, 15px) * -0.25)) scale(var(--ui-thinking-max, 1.25)); }
+}
+@keyframes ui-thinking-c {
+  0%, 100% { transform: translate(calc(var(--ui-thinking-size, 15px) * -0.433), calc(var(--ui-thinking-size, 15px) * 0.25)) scale(var(--ui-thinking-min, 0.75)); }
+  50% { transform: translate(calc(var(--ui-thinking-size, 15px) * 0.433), calc(var(--ui-thinking-size, 15px) * -0.25)) scale(var(--ui-thinking-max, 1.25)); }
+}
+/* Less motion: the dots hold the triangle rather than turning it. Held, not
+   hidden — on its own it is the only sign the page has not frozen. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-thinking > i { animation: none; }
+  .ui-thinking > i:nth-child(1) { transform: translate(0, calc(var(--ui-thinking-size, 15px) * -0.5)); }
+  .ui-thinking > i:nth-child(2) { transform: translate(calc(var(--ui-thinking-size, 15px) * 0.433), calc(var(--ui-thinking-size, 15px) * 0.25)); }
+  .ui-thinking > i:nth-child(3) { transform: translate(calc(var(--ui-thinking-size, 15px) * -0.433), calc(var(--ui-thinking-size, 15px) * 0.25)); }
+}
